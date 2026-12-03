@@ -47,7 +47,7 @@
       @selection-change="selectedRows = $event"
     >
       <template #col-status="{ row }">
-        <el-switch
+        <UiSwitch
           :model-value="getPackageStatus(row.status)"
           active-value="0"
           inactive-value="1"
@@ -82,13 +82,13 @@
           <ze-form-item class="wfull" :label="t('menuPermissions')" prop="menuIds">
             <div class="wfull">
               <div class="mb-10 flex flex-wrap gap-x-16">
-                <el-checkbox v-model="menuExpand" @change="handleMenuExpand">{{ t('expandCollapse') }}</el-checkbox>
-                <el-checkbox v-model="menuNodeAll" @change="handleMenuNodeAll">{{ t('selectAll') }}</el-checkbox>
-                <el-checkbox v-model="editForm.menuCheckStrictly" @change="setMenuIds">
+                <UiCheckbox v-model="menuExpand" @change="handleMenuExpand">{{ t('expandCollapse') }}</UiCheckbox>
+                <UiCheckbox v-model="menuNodeAll" @change="handleMenuNodeAll">{{ t('selectAll') }}</UiCheckbox>
+                <UiCheckbox v-model="editForm.menuCheckStrictly" @change="setMenuIds">
                   {{ t('parentChildLink') }}
-                </el-checkbox>
+                </UiCheckbox>
               </div>
-              <el-tree
+              <UiTree
                 ref="menuRef"
                 class="min-h-300 max-h-45vh wfull of-auto border border-solid border-gray-200 p-10"
                 :check-strictly="!editForm.menuCheckStrictly"
@@ -108,6 +108,8 @@
 </template>
 
 <script setup lang="ts">
+import { UiSwitch, UiCheckbox, UiTree } from '@/components/primitives'
+import { Message, MessageBox } from '@/lib/feedback'
 import { menuApi, tenantPackageApi } from '@/api/_index'
 import type { MenuTreeOption } from '@/api/sys/menu.type'
 import type { TenantPkgForm, TenantPkgQuery, TenantPkgVO } from '@/api/sys/tenant-package.types'
@@ -171,10 +173,14 @@ const applyMenuTree = (menus: MenuTreeOption[], checkedKeys: Array<string | numb
   nextTick(() => menuRef.value?.setCheckedKeys(checkedKeys))
 }
 
-const [, loadAddMenuTree, addMenuTreeLoading] = useApi(menuApi.treeselect, {}, {
-  onSuccess: (res) => applyMenuTree(res?.apiData || []),
-  tipError: computed(() => t('menuLoadFailed')),
-})
+const [, loadAddMenuTree, addMenuTreeLoading] = useApi(
+  menuApi.treeselect,
+  {},
+  {
+    onSuccess: (res) => applyMenuTree(res?.apiData || []),
+    tipError: computed(() => t('menuLoadFailed')),
+  },
+)
 
 const [, loadPackageMenuTree, packageMenuTreeLoading] = useApi(
   ({ packageId }: { packageId: string | number }) => menuApi.tenantPackageMenuTreeselect(packageId),
@@ -204,9 +210,7 @@ const [, loadPackageDetail, detailLoading] = useApi(
   },
 )
 
-const editorLoading = computed(
-  () => addMenuTreeLoading.value || packageMenuTreeLoading.value || detailLoading.value,
-)
+const editorLoading = computed(() => addMenuTreeLoading.value || packageMenuTreeLoading.value || detailLoading.value)
 
 const isEdit = computed(() => Boolean(editForm.value.packageId))
 const { request: fetchEdit, loading: submitting } = useApi<TenantPkgForm, void>(
@@ -235,7 +239,7 @@ const setMenuIds = () => {
 
 const submitForm = () => {
   if (!menuTreeReady.value) {
-    ElMessage.warning(t('menuLoadRequired'))
+    Message.warning(t('menuLoadRequired'))
     return
   }
   setMenuIds()
@@ -293,18 +297,18 @@ const handleStatusModelUpdate = (row: TenantPkgVO, status: string | number | boo
 
 const handleStatusBeforeChange = async (row: TenantPkgVO): Promise<boolean> => {
   if (!isPackageRowValid(row)) {
-    ElMessage.warning(t('invalidPackageRow'))
+    Message.warning(t('invalidPackageRow'))
     return false
   }
 
   const changedStatus = getPackageStatus(row.status) === '0' ? '1' : '0'
   const action = changedStatus === '0' ? t('enable') : t('disable')
   try {
-    await ElMessageBox.confirm(t('statusConfirm', { action, name: row.packageName }), t('confirmTitle'), {
+    await MessageBox.confirm(t('statusConfirm', { action, name: row.packageName }), t('confirmTitle'), {
       type: 'warning',
     })
     await tenantPackageApi.changePackageStatus(row.packageId, changedStatus)
-    ElMessage.success(t('statusSuccess', { action }))
+    Message.success(t('statusSuccess', { action }))
     return true
   } catch {
     return false
@@ -324,7 +328,7 @@ const [, deletePackages] = useApi(tenantPackageApi.delTenantPackage, [], {
 const handleDelete = async (packageIds: Array<string | number>) => {
   if (!packageIds.length) return
   try {
-    await ElMessageBox.confirm(t('deleteConfirm', { ids: packageIds.join(', ') }), t('confirmTitle'), {
+    await MessageBox.confirm(t('deleteConfirm', { ids: packageIds.join(', ') }), t('confirmTitle'), {
       type: 'warning',
     })
     await deletePackages(packageIds)
@@ -338,9 +342,9 @@ const handleExport = async () => {
   exporting.value = true
   try {
     downloadBlob(await tenantPackageApi.exportTenantPackage(searchForm.value), `tenant-package-${Date.now()}.xlsx`)
-    ElMessage.success(t('exportSuccess'))
+    Message.success(t('exportSuccess'))
   } catch {
-    ElMessage.error(t('exportFailed'))
+    Message.error(t('exportFailed'))
   } finally {
     exporting.value = false
   }

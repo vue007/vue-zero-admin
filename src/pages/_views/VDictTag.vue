@@ -13,7 +13,7 @@
         >
           {{ item.label + ' ' }}
         </span>
-        <el-tag
+        <UiTag
           v-else
           :key="item.value + ''"
           :disable-transitions="true"
@@ -26,7 +26,7 @@
           :class="item.elTagClass"
         >
           {{ item.label + ' ' }}
-        </el-tag>
+        </UiTag>
       </template>
     </template>
     <template v-if="unmatch && showValue">
@@ -36,6 +36,7 @@
 </template>
 
 <script setup lang="ts">
+import { UiTag } from '@/components/primitives'
 import type { DictDataOption } from '@/api/_type'
 
 interface Props {
@@ -90,7 +91,7 @@ const handleArray = (array: Array<string | number>) => {
 </script>
 
 <style scoped>
-.el-tag + .el-tag {
+.ui-tag + .ui-tag {
   margin-left: 10px;
 }
 </style>

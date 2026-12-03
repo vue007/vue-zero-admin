@@ -3,7 +3,7 @@
     <template #header><h2>表单</h2></template>
 
     <div class="grid grid-cols-3 xs:grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-16">
-      <el-card>
+      <UiCard>
         <div class="mb-16">表单元素</div>
         <ze-input ref="gtInputRef" v-model="gtInput" />
         <ze-formItem type="text" v-model="form.usename" label="名字" class="mt-10" ref="gtInputItemRef" />
@@ -14,9 +14,9 @@
         <ze-formItem type="datetime" v-model="form.date" label="开始时间" />
         <ze-formItem type="daterange" v-model="form.daterange" label="日期段" />
         <ze-formItem type="datetimerange" v-model="form.datetimerange" label="时间段" />
-      </el-card>
+      </UiCard>
 
-      <el-card>
+      <UiCard>
         <div class="mb-16">表单校验</div>
         <ze-form v-model="form" ref="validationFormRef" :rules="formRules">
           <ze-form-item type="text" v-model="form.usename" label="名字" class="mt-10" ref="gtInputItemRef" />
@@ -37,15 +37,16 @@
             />
           </ze-form-item>
         </ze-form>
-      </el-card>
+      </UiCard>
     </div>
   </VPage>
 </template>
 
 <script setup lang="ts">
+import { UiCard } from '@/components/primitives'
 import type { ZeInputInstance } from '@/components/types'
 import type { ZeFormInstance } from '@/components/types/form'
-import type { FormRules } from 'element-plus'
+import type { FormRules } from '@/components/types/ui'
 
 const SEX_ENUM_LIST = [
   { label: '男', value: 1 },

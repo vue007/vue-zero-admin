@@ -36,3 +36,6 @@ coverage
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Local pnpm cache
+/.pnpm-store/

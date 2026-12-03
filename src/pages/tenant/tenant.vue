@@ -37,7 +37,7 @@
       :filterColVR="filterColRef"
     >
       <template #col-status="{ row }">
-        <el-switch v-model="row.status" active-value="0" inactive-value="1" @click="() => handleStatusChange(row)" />
+        <UiSwitch v-model="row.status" active-value="0" inactive-value="1" @click="() => handleStatusChange(row)" />
       </template>
 
       <ze-table-column fixed="right" label="操作" width="150px" headerAlign="center" :show-overflow-tooltip="false">
@@ -74,6 +74,8 @@
 </template>
 
 <script setup lang="ts">
+import { UiSwitch } from '@/components/primitives'
+import { Message, MessageBox } from '@/lib/feedback'
 import { tenantApi, tenantPackageApi } from '@/api/_index'
 import type { TenantVO } from '@/api/sys/tenant.types'
 import type { ZeFormInstance } from '@/components/types/form'
@@ -145,11 +147,11 @@ const { request: fetchEdit, loading: submitting } = useApi(
 const handleStatusChange = (row) => {
   const text = row.status === '0' ? '启用' : '停用'
   const cancel = () => (row.status = row.status === '0' ? '1' : '0')
-  ElMessageBox.confirm(`确定要${text} ${row.companyName} 租户吗？`, { type: 'warning' })
+  MessageBox.confirm(`确定要${text} ${row.companyName} 租户吗？`, { type: 'warning' })
     .then(() => {
       tenantApi
         .changeTenantStatus(row)
-        .then(() => ElMessage.success(`${text}成功`))
+        .then(() => Message.success(`${text}成功`))
         .catch(() => cancel())
     })
     .catch(() => cancel())
@@ -165,19 +167,17 @@ const syncingTenantId = ref<TenantVO['tenantId']>()
 
 const handleSyncTenantPackage = async (row: TenantVO) => {
   if (!canSyncTenantPackage(row)) {
-    ElMessage.warning(
-      String(row.tenantId) === DEFAULT_TENANT_ID ? '管理租户无需同步套餐' : '当前租户未绑定套餐',
-    )
+    Message.warning(String(row.tenantId) === DEFAULT_TENANT_ID ? '管理租户无需同步套餐' : '当前租户未绑定套餐')
     return
   }
 
   try {
-    await ElMessageBox.confirm(`是否确认同步租户套餐租户编号为"${row.tenantId}"的数据项？`, {
+    await MessageBox.confirm(`是否确认同步租户套餐租户编号为"${row.tenantId}"的数据项？`, {
       type: 'warning',
     })
     syncingTenantId.value = row.tenantId
     await tenantApi.syncTenantPackage({ tenantId: row.tenantId, packageId: row.packageId })
-    ElMessage.success('同步成功')
+    Message.success('同步成功')
   } catch {
     // 用户取消或接口失败时不改变当前列表。
   } finally {

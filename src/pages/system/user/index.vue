@@ -3,7 +3,7 @@
     <template #aside>
       <div class="pl-10 pb-20">
         <ze-input v-model="deptName" placeholder="请输入部门名称" prefix-icon="el-search" />
-        <el-tree
+        <UiTree
           ref="deptTreeRef"
           class="mt-10"
           node-key="id"
@@ -44,7 +44,7 @@
       :filterColVR="filterColRef"
     >
       <template #col-status="{ row }">
-        <el-switch v-model="row.status" active-value="0" inactive-value="1" @click="() => handleStatusChange(row)" />
+        <UiSwitch v-model="row.status" active-value="0" inactive-value="1" @click="() => handleStatusChange(row)" />
       </template>
 
       <ze-table-column fixed="right" label="操作" width="200px" headerAlign="center">
@@ -66,7 +66,9 @@
 </template>
 
 <script setup lang="ts">
-import type { TreeNodeData } from 'element-plus'
+import { UiTree, UiSwitch } from '@/components/primitives'
+import { Message, MessageBox } from '@/lib/feedback'
+import type { TreeNodeData } from '@/components/types/ui'
 import { userApi } from '@/api/_index'
 import { toReactive, watchDebounced } from '@vueuse/core'
 import { validatePassword, validatePhone, validateUsername } from '@/utils/validators'
@@ -260,21 +262,21 @@ const handleStatusChange = (row: UserVO) => {
 
   const cancel = () => (row.status = row.status === '0' ? '1' : '0')
 
-  ElMessageBox.confirm(`确定要${text}${row.userName}用户吗？`, { type: 'warning' })
+  MessageBox.confirm(`确定要${text}${row.userName}用户吗？`, { type: 'warning' })
     .then(() => {
       userApi
         .changeUserStatus({ userId: String(row.userId), status: row.status })
-        .then(() => ElMessage.success(`${text}成功`))
+        .then(() => Message.success(`${text}成功`))
         .catch(() => cancel())
     })
     .catch(() => cancel())
 }
 
 const handleResetPwd = (row: UserVO) => {
-  ElMessageBox.confirm(`确定要将"${row.userName}"的密码重置为系统默认密码吗？`, '重置密码', {
+  MessageBox.confirm(`确定要将"${row.userName}"的密码重置为系统默认密码吗？`, '重置密码', {
     type: 'warning',
   }).then(() => {
-    userApi.resetUserPwd({ userId: row.userId }).then(() => ElMessage.success('重置成功！'))
+    userApi.resetUserPwd({ userId: row.userId }).then(() => Message.success('重置成功！'))
   })
 }
 

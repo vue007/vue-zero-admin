@@ -6,7 +6,7 @@
       </div>
     </aside>
 
-    <el-drawer
+    <UiDrawer
       v-if="props.showAside && isSmallScreen"
       v-model="mobileAsideOpen"
       class="aside-drawer"
@@ -18,12 +18,12 @@
       <div class="aside-drawer-content">
         <slot name="aside"></slot>
       </div>
-    </el-drawer>
+    </UiDrawer>
 
     <VPage class="aside-body" content-class="aside-body-content">
       <template v-if="$slots.header || (props.showAside && isSmallScreen)" #header>
         <div class="aside-page-header">
-          <el-button
+          <UiButton
             v-if="props.showAside && isSmallScreen"
             class="aside-toggle-button"
             text
@@ -32,7 +32,7 @@
             @click="mobileAsideOpen = true"
           >
             <svg-icon name="el-menu" />
-          </el-button>
+          </UiButton>
           <slot name="header"></slot>
         </div>
       </template>
@@ -51,6 +51,7 @@
 </template>
 
 <script lang="ts" setup>
+import { UiDrawer, UiButton } from '@/components/primitives'
 import { useMediaQuery } from '@vueuse/core'
 
 const props = withDefaults(
@@ -79,17 +80,17 @@ const drawerSize = computed(() => `${Math.min(props.asideWidth + 32, 320)}px`)
   min-width: 0;
   min-height: 0;
   overflow: hidden;
-  background-color: var(--el-bg-color);
+  background-color: var(--ze-bg-color);
 
   #{$theme-default} {
-    border: 1px solid var(--el-border-color-extra-light);
+    border: 1px solid var(--ze-border-color-extra-light);
     border-radius: var(--ze-card-radius, 8px);
-    box-shadow: var(--el-box-shadow-light);
+    box-shadow: var(--ze-box-shadow-light);
   }
 
   #{$theme-argon} {
-    border-radius: var(--ze-card-radius, var(--el-border-radius-base));
-    box-shadow: var(--el-box-shadow);
+    border-radius: var(--ze-card-radius, var(--ze-border-radius-base));
+    box-shadow: var(--ze-box-shadow);
   }
 
   .page-aside {
@@ -97,7 +98,7 @@ const drawerSize = computed(() => `${Math.min(props.asideWidth + 32, 320)}px`)
     min-width: 0;
     min-height: 0;
     overflow: hidden;
-    border-right: 1px solid var(--el-border-color-lighter);
+    border-right: 1px solid var(--ze-border-color-lighter);
 
     .page-aside-content {
       box-sizing: border-box;
@@ -107,7 +108,7 @@ const drawerSize = computed(() => `${Math.min(props.asideWidth + 32, 320)}px`)
       overflow: auto;
     }
 
-    :deep(.el-tree-node__content) {
+    :deep(.ui-tree-node__content) {
       min-height: 32px;
       border-radius: 6px;
     }
@@ -161,7 +162,7 @@ const drawerSize = computed(() => `${Math.min(props.asideWidth + 32, 320)}px`)
   overflow: auto;
 }
 
-:global(.aside-drawer .el-drawer__body) {
+:global(.aside-drawer .ui-drawer__body) {
   padding: 0;
 }
 </style>

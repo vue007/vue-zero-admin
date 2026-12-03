@@ -1,4 +1,4 @@
-import type { ButtonProps, Placement } from 'element-plus'
+import type { ButtonProps, Placement } from '@/components/types/ui'
 import type { ComponentPublicInstance } from 'vue'
 
 export type ZeActionHandler = (event?: Event) => unknown | Promise<unknown>

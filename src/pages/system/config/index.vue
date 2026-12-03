@@ -38,11 +38,7 @@
       :filterColVR="filterColRef"
     >
       <template #col-configValue="{ row }">
-        <ze-input
-          v-model="row.configValue"
-          placeholder="请输入参数键值"
-          @change="() => handleInlineSave(row)"
-        />
+        <ze-input v-model="row.configValue" placeholder="请输入参数键值" @change="() => handleInlineSave(row)" />
       </template>
 
       <template #col-configType="{ row }">
@@ -156,8 +152,7 @@ const [, saveConfigByKey] = useApi(configApi.updateConfigByKey, undefined, {
   tipSuccess: '修改成功',
   tipError: '修改失败',
 })
-const handleInlineSave = (row: ConfigVO) =>
-  saveConfigByKey({ configKey: row.configKey, configValue: row.configValue })
+const handleInlineSave = (row: ConfigVO) => saveConfigByKey({ configKey: row.configKey, configValue: row.configValue })
 
 const [, handleDel] = useApi(configApi.delConfig, [], {
   onSuccess: () => refresh(),

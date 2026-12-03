@@ -69,18 +69,25 @@
     <div class="notice-detail">
       <h2 class="notice-detail__title">{{ detailData?.noticeTitle || '-' }}</h2>
       <div class="notice-detail__meta">
-        <span>{{ t('noticeType') }}：<VDictTag :options="sys_notice_type" :value="detailData?.noticeType || ''" /></span>
-        <span>{{ t('status') }}：<VDictTag :options="sys_notice_status" :value="detailData?.status || ''" /></span>
+        <span>
+          {{ t('noticeType') }}：
+          <VDictTag :options="sys_notice_type" :value="detailData?.noticeType || ''" />
+        </span>
+        <span>
+          {{ t('status') }}：
+          <VDictTag :options="sys_notice_status" :value="detailData?.status || ''" />
+        </span>
         <span>{{ t('creator') }}：{{ detailData?.createByName || '-' }}</span>
         <span>{{ t('createTime') }}：{{ detailData?.createTime || '-' }}</span>
       </div>
-      <el-divider />
+      <UiDivider />
       <div class="notice-detail__content">{{ detailData?.noticeContent || t('emptyContent') }}</div>
     </div>
   </DetailModal>
 </template>
 
 <script setup lang="ts">
+import { UiDivider } from '@/components/primitives'
 import { noticeApi } from '@/api/_index'
 import type { NoticeQuery, NoticeVO } from '@/api/sys/notice.types'
 import type { ZeFormInstance } from '@/components/types/form'
@@ -195,7 +202,7 @@ const [, handleDel] = useApi(noticeApi.delNotice, [], {
     flex-wrap: wrap;
     gap: 12px 20px;
     margin-top: 12px;
-    color: var(--el-text-color-secondary);
+    color: var(--ze-text-color-secondary);
 
     span {
       display: inline-flex;

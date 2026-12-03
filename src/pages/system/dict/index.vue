@@ -60,6 +60,7 @@
 </template>
 
 <script setup lang="ts">
+import { Message } from '@/lib/feedback'
 import { dictApi } from '@/api/_index'
 import type { ZeFormInstance } from '@/components/types/form'
 import { toReactive, watchDebounced } from '@vueuse/core'
@@ -121,7 +122,7 @@ const { request: fetchEdit, loading: submitting } = useApi(
 const handleDel = (row) =>
   dictApi.delType(row).then(() => {
     refresh()
-    ElMessage.success('删除成功')
+    Message.success('删除成功')
   })
 
 const configRef = ref()

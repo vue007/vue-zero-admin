@@ -4,47 +4,49 @@
 
 <template>
   <VPage class="profile-page p-16 lt-sm:p-10" v-loading="loading">
-    <el-row :gutter="16" class="profile-grid">
-      <el-col :xs="24" :md="9" :lg="8" :xl="7">
+    <UiRow :gutter="16" class="profile-grid">
+      <UiCol :xs="24" :md="9" :lg="8" :xl="7">
         <VCard title="个人信息" class="profile-summary-card h-full" fluid>
           <div class="flex flex-col items-center">
             <UserAvatar :avatar="profile?.user.avatar" @success="handleAvatarSuccess" />
             <div class="mt-14 text-lg font-600">{{ profile?.user.nickName || '-' }}</div>
-            <div class="mt-4 text-sm color-[var(--el-text-color-secondary)]">{{ profile?.user.userName || '-' }}</div>
+            <div class="mt-4 text-sm color-[var(--ze-text-color-secondary)]">{{ profile?.user.userName || '-' }}</div>
           </div>
 
-          <el-divider />
+          <UiDivider />
           <div class="profile-list">
             <div v-for="item in summaryItems" :key="item.label" class="profile-list__item">
               <span class="profile-list__label">
-                <svg-icon :name="item.icon" />{{ item.label }}
+                <svg-icon :name="item.icon" />
+                {{ item.label }}
               </span>
               <span class="profile-list__value" :title="item.value">{{ item.value || '-' }}</span>
             </div>
           </div>
         </VCard>
-      </el-col>
+      </UiCol>
 
-      <el-col :xs="24" :md="15" :lg="16" :xl="17">
+      <UiCol :xs="24" :md="15" :lg="16" :xl="17">
         <VCard title="个人设置" class="h-full" fluid>
-          <el-tabs v-model="activeTab">
-            <el-tab-pane label="基本资料" name="userinfo">
+          <UiTabs v-model="activeTab">
+            <UiTabPane label="基本资料" name="userinfo">
               <UserInfo v-if="profile" :user="profile.user" @success="refreshProfile" />
-            </el-tab-pane>
-            <el-tab-pane label="修改密码" name="password">
+            </UiTabPane>
+            <UiTabPane label="修改密码" name="password">
               <ResetPassword />
-            </el-tab-pane>
-            <el-tab-pane :label="t('social_accounts')" name="social">
+            </UiTabPane>
+            <UiTabPane :label="t('social_accounts')" name="social">
               <SocialAccounts v-if="profile" :tenant-id="profile.user.tenantId" />
-            </el-tab-pane>
-          </el-tabs>
+            </UiTabPane>
+          </UiTabs>
         </VCard>
-      </el-col>
-    </el-row>
+      </UiCol>
+    </UiRow>
   </VPage>
 </template>
 
 <script setup lang="ts">
+import { UiRow, UiCol, UiDivider, UiTabs, UiTabPane } from '@/components/primitives'
 import { userApi } from '@/api/_index'
 import type { UserInfoVO } from '@/api/sys/user.type'
 import { useBaseStore } from '@/stores/base.module'
@@ -83,17 +85,25 @@ const handleAvatarSuccess = (avatar: string) => {
   margin-left: 0 !important;
   row-gap: 16px;
 }
-.profile-grid > :deep(.el-col) { display: flex; min-width: 0; }
-.profile-summary-card :deep(.el-card__body) { padding-right: 16px; padding-left: 16px; }
+.profile-grid > :deep(.ui-col) {
+  display: flex;
+  min-width: 0;
+}
+.profile-summary-card :deep(.ui-card__body) {
+  padding-right: 16px;
+  padding-left: 16px;
+}
 .profile-list__item {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
   align-items: center;
   gap: 12px;
   padding: 12px 0;
-  border-bottom: 1px solid var(--el-border-color-lighter);
+  border-bottom: 1px solid var(--ze-border-color-lighter);
 }
-.profile-list__item:last-child { border-bottom: 0; }
+.profile-list__item:last-child {
+  border-bottom: 0;
+}
 .profile-list__label {
   display: inline-flex;
   align-items: center;
@@ -104,14 +114,17 @@ const handleAvatarSuccess = (avatar: string) => {
 .profile-list__value {
   min-width: 0;
   overflow: hidden;
-  color: var(--el-text-color-secondary);
+  color: var(--ze-text-color-secondary);
   text-align: right;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 @media (max-width: 991px) {
-  .profile-summary-card :deep(.el-card__body) { padding-right: 20px; padding-left: 20px; }
+  .profile-summary-card :deep(.ui-card__body) {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
 }
 </style>
 

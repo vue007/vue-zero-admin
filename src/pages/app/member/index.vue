@@ -36,12 +36,7 @@
       :filterColVR="filterColRef"
     >
       <template #col-status="{ row }">
-        <el-switch
-          v-model="row.status"
-          active-value="0"
-          inactive-value="1"
-          @click="() => handleStatusChange(row)"
-        />
+        <UiSwitch v-model="row.status" active-value="0" inactive-value="1" @click="() => handleStatusChange(row)" />
       </template>
     </ze-table>
 
@@ -52,6 +47,8 @@
 </template>
 
 <script setup lang="ts">
+import { UiSwitch } from '@/components/primitives'
+import { Message, MessageBox } from '@/lib/feedback'
 import { memberApi } from '@/api/_index'
 import type { MemberQuery, MemberVO } from '@/api/app/member.types'
 import type { ZeFormInstance } from '@/components/types/form'
@@ -98,11 +95,11 @@ const handleStatusChange = (row: MemberVO) => {
   const action = row.status === '0' ? t('enable') : t('disable')
   const restore = () => (row.status = row.status === '0' ? '1' : '0')
 
-  ElMessageBox.confirm(t('statusConfirm', { action, username: row.username }), { type: 'warning' })
+  MessageBox.confirm(t('statusConfirm', { action, username: row.username }), { type: 'warning' })
     .then(() =>
       memberApi
         .changeMemberStatus({ memberId: row.memberId, status: row.status })
-        .then(() => ElMessage.success(t('statusSuccess', { action })))
+        .then(() => Message.success(t('statusSuccess', { action })))
         .catch(restore),
     )
     .catch(restore)

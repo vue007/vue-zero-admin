@@ -1,3 +1,4 @@
+import { Message } from '@/lib/feedback'
 import { isRef, nextTick, ref, type Ref } from 'vue'
 import type { _AxiosResponse } from 'axios'
 import { isFunction, isPlainObject, isString, merge } from 'es-toolkit'
@@ -112,7 +113,7 @@ export function useApi<P, D>(
           if (requestId === latestRequestId) apiData.value = res.apiData
           if (shouldHandleSideEffects()) options?.onSuccess?.(res)
           if (shouldHandleSideEffects() && options?.tipSuccess)
-            ElMessage.success(
+            Message.success(
               isString(options.tipSuccess)
                 ? options.tipSuccess
                 : isObject(options.tipSuccess)
@@ -130,7 +131,7 @@ export function useApi<P, D>(
               : isObject(options.tipError)
                 ? options.tipError.value
                 : err.data?.msg || err.message || '请求失败'
-            ElMessage.error(message)
+            Message.error(message)
           }
           throw err
         })
@@ -145,7 +146,7 @@ export function useApi<P, D>(
       } catch (e) {
         console.log(e)
 
-        ElMessage.error('表单校验未通过') // TODO 国际化
+        Message.error('表单校验未通过') // TODO 国际化
         finishRequest()
         return
       }

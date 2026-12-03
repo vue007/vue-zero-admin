@@ -12,7 +12,7 @@ import oxlintConfig from './.oxlintrc.json' with { type: 'json' }
 import oxlintTypescript from './.oxlint-typescript.json' with { type: 'json' }
 import prettierConfig from './.prettierrc.json' with { type: 'json' }
 
-import ElementPlus from 'unplugin-element-plus/vite'
+import tailwindcss from '@tailwindcss/vite'
 
 import { vitePluginAutoPages } from './vite/plugins/auto-pages.ts'
 import { vitePluginAutoImport } from './vite/plugins/auto-import.ts'
@@ -74,7 +74,7 @@ export default defineConfig(({ command, mode }) => {
       vitePluginComponents(),
       vitePluginSvgIcons(pathSrc),
 
-      ElementPlus({}),
+      tailwindcss(),
     ],
     resolve: { alias: { '@': pathSrc, '~/': pathSrc + '/' } },
     css: {
@@ -117,7 +117,9 @@ export default defineConfig(({ command, mode }) => {
                 return 'vendor-core'
               }
               // UI libraries
-              if (/node_modules\/(?:\.pnpm\/[^/]+\/node_modules\/)?(element-plus|@element-plus)(\/|$)/.test(path)) {
+              if (
+                /node_modules\/(?:\.pnpm\/[^/]+\/node_modules\/)?(reka-ui|vue-sonner|lucide-vue-next)(\/|$)/.test(path)
+              ) {
                 return 'vendor-ui'
               }
               // All other dependencies

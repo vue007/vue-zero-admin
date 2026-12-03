@@ -45,12 +45,7 @@
       </template>
 
       <template #col-status="{ row }">
-        <el-switch
-          v-model="row.status"
-          active-value="0"
-          inactive-value="1"
-          @click="() => handleStatusChange(row)"
-        />
+        <UiSwitch v-model="row.status" active-value="0" inactive-value="1" @click="() => handleStatusChange(row)" />
       </template>
 
       <ze-table-column fixed="right" label="操作" width="150px" headerAlign="center">
@@ -77,6 +72,8 @@
 </template>
 
 <script setup lang="ts">
+import { UiSwitch } from '@/components/primitives'
+import { Message, MessageBox } from '@/lib/feedback'
 import { clientApi } from '@/api/_index'
 import type { ClientQuery, ClientVO } from '@/api/sys/client.types'
 import type { ZeFormInstance } from '@/components/types/form'
@@ -167,11 +164,11 @@ const { request: fetchEdit, loading: submitting } = useApi(
 const handleStatusChange = (row: ClientVO) => {
   const text = row.status === '0' ? '启用' : '停用'
   const cancel = () => (row.status = row.status === '0' ? '1' : '0')
-  ElMessageBox.confirm(`确定要${text}客户端 ${row.clientKey} 吗？`, { type: 'warning' })
+  MessageBox.confirm(`确定要${text}客户端 ${row.clientKey} 吗？`, { type: 'warning' })
     .then(() =>
       clientApi
         .changeClientStatus({ clientId: row.clientId, status: row.status })
-        .then(() => ElMessage.success(`${text}成功`))
+        .then(() => Message.success(`${text}成功`))
         .catch(cancel),
     )
     .catch(cancel)

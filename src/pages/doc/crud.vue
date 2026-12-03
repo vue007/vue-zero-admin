@@ -4,10 +4,10 @@
       <ze-form :model="searchForm" ref="searchFormRef" inline>
         <ze-form-item type="text" v-model="searchForm.name" />
         <ze-form-item class="ml-auto">
-          <el-button @click="refresh">search</el-button>
-          <el-button @click="() => searchFormRef?.resetFields()">reset</el-button>
-          <el-button @click="() => editDlgRef.open()">add user</el-button>
-          <el-button ref="filterColRef">filter columns</el-button>
+          <UiButton @click="refresh">search</UiButton>
+          <UiButton @click="() => searchFormRef?.resetFields()">reset</UiButton>
+          <UiButton @click="() => editDlgRef.open()">add user</UiButton>
+          <UiButton ref="filterColRef">filter columns</UiButton>
         </ze-form-item>
       </ze-form>
     </template>
@@ -29,7 +29,7 @@
       :filterColVR="filterColRef"
     >
       <template #col-hasPassion="scope">
-        <el-switch :modelValue="scope.row.hasPassion" @update:modelValue="scope.row.hasPassion = $event" />
+        <UiSwitch :modelValue="scope.row.hasPassion" @update:modelValue="scope.row.hasPassion = $event" />
       </template>
 
       <ze-table-column min-width="180" fixed="right">
@@ -57,6 +57,8 @@
 </template>
 
 <script setup lang="ts">
+import { UiButton, UiSwitch } from '@/components/primitives'
+import { Message } from '@/lib/feedback'
 import { userApi } from '@/api/_index'
 import type { UserForm } from '@/api/user.type'
 import type { ZeFormInstance } from '@/components/types/form'
@@ -153,7 +155,7 @@ const [editDlgRef, EditDialog] = useModal({
   submitting,
 })
 
-const handleDel = (row) => {} //baseApi.delType(row).then(() => refresh() && ElMessage.success('删除成功'))
+const handleDel = (row) => {} //baseApi.delType(row).then(() => refresh() && Message.success('删除成功'))
 </script>
 
 <style lang="scss" scoped></style>

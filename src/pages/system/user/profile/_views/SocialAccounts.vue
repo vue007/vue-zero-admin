@@ -1,12 +1,12 @@
 <template>
   <div v-loading="loading" class="social-accounts">
-    <el-empty v-if="!providers?.length" :description="t('not_configured')" />
+    <UiEmpty v-if="!providers?.length" :description="t('not_configured')" />
     <div v-else class="social-accounts__list">
       <div v-for="source in providers" :key="source" class="social-account">
         <div class="social-account__main">
-          <el-avatar :size="42" :src="accountBySource[source.toLowerCase()]?.avatar">
+          <UiAvatar :size="42" :src="accountBySource[source.toLowerCase()]?.avatar">
             {{ getSocialProviderLabel(source).slice(0, 1) }}
-          </el-avatar>
+          </UiAvatar>
           <div class="min-w-0">
             <div class="font-600">{{ getSocialProviderLabel(source) }}</div>
             <div class="social-account__description">
@@ -18,7 +18,7 @@
             </div>
           </div>
         </div>
-        <el-button
+        <UiButton
           v-if="accountBySource[source.toLowerCase()]"
           type="danger"
           plain
@@ -26,16 +26,18 @@
           @click="unbind(source)"
         >
           {{ t('unbind') }}
-        </el-button>
-        <el-button v-else type="primary" plain :loading="pendingSource === source" @click="bind(source)">
+        </UiButton>
+        <UiButton v-else type="primary" plain :loading="pendingSource === source" @click="bind(source)">
           {{ t('bind') }}
-        </el-button>
+        </UiButton>
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { UiEmpty, UiAvatar, UiButton } from '@/components/primitives'
+import { Message, MessageBox } from '@/lib/feedback'
 import { baseApi } from '@/api/_index'
 import type { SocialAccount } from '@/api/base.type'
 import { getSocialProviderLabel, startSocialAuth } from '@/utils/social-auth'
@@ -76,7 +78,7 @@ const unbind = async (source: string) => {
   const account = accountBySource.value[source.toLowerCase()]
   if (!account) return
   try {
-    await ElMessageBox.confirm(t('unbind_confirm', { provider: getSocialProviderLabel(source) }), t('notice'), {
+    await MessageBox.confirm(t('unbind_confirm', { provider: getSocialProviderLabel(source) }), t('notice'), {
       type: 'warning',
     })
   } catch {
@@ -85,7 +87,7 @@ const unbind = async (source: string) => {
   pendingSource.value = source
   try {
     await baseApi.unbindSocialAccount(account.id)
-    ElMessage.success(t('unbind_success'))
+    Message.success(t('unbind_success'))
     await refreshAccounts()
   } catch {
     // 请求拦截器已展示服务端错误。
@@ -113,8 +115,8 @@ onActivated(() => {
   justify-content: space-between;
   gap: 16px;
   padding: 14px 16px;
-  border: 1px solid var(--el-border-color-lighter);
-  border-radius: var(--el-border-radius-base);
+  border: 1px solid var(--ze-border-color-lighter);
+  border-radius: var(--ze-border-radius-base);
 }
 
 .social-account__main {
@@ -127,7 +129,7 @@ onActivated(() => {
 .social-account__description {
   overflow: hidden;
   margin-top: 3px;
-  color: var(--el-text-color-secondary);
+  color: var(--ze-text-color-secondary);
   font-size: 13px;
   text-overflow: ellipsis;
   white-space: nowrap;

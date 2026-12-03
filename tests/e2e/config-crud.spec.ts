@@ -57,7 +57,7 @@ test.describe('参数配置 CRUD', () => {
       })
 
     await row.getByRole('button', { name: '删除' }).click()
-    await page.getByRole('tooltip').getByRole('button', { name: '确定' }).click()
+    await page.getByRole('alertdialog').getByRole('button', { name: '确定' }).click()
     await expect(page.getByRole('cell', { name: 'E2E参数-已编辑', exact: true })).toHaveCount(0)
     expect(findApiCall(api, 'DELETE', '/system/config/103')).toBeDefined()
 

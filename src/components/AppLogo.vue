@@ -13,36 +13,15 @@
         <stop class="top-start" offset="0" />
         <stop class="top-end" offset="1" />
       </linearGradient>
-      <linearGradient
-        :id="bottomGradientId"
-        x1="25"
-        y1="998"
-        x2="1032"
-        y2="998"
-        gradientUnits="userSpaceOnUse"
-      >
+      <linearGradient :id="bottomGradientId" x1="25" y1="998" x2="1032" y2="998" gradientUnits="userSpaceOnUse">
         <stop class="bottom-start" offset="0" />
         <stop class="bottom-end" offset="1" />
       </linearGradient>
-      <linearGradient
-        :id="bodyGradientId"
-        x1="268"
-        y1="454"
-        x2="763"
-        y2="835"
-        gradientUnits="userSpaceOnUse"
-      >
+      <linearGradient :id="bodyGradientId" x1="268" y1="454" x2="763" y2="835" gradientUnits="userSpaceOnUse">
         <stop class="body-start" offset="0" />
         <stop class="body-end" offset="1" />
       </linearGradient>
-      <linearGradient
-        :id="coreGradientId"
-        x1="508"
-        y1="332"
-        x2="508"
-        y2="831"
-        gradientUnits="userSpaceOnUse"
-      >
+      <linearGradient :id="coreGradientId" x1="508" y1="332" x2="508" y2="831" gradientUnits="userSpaceOnUse">
         <stop class="core-start" offset="0" />
         <stop class="core-end" offset="1" />
       </linearGradient>
@@ -87,27 +66,27 @@ const coreGradientId = `${logoId}-core`
 
 .top-start,
 .bottom-end {
-  stop-color: color-mix(in srgb, var(--el-color-primary) 82%, #27465b);
+  stop-color: color-mix(in srgb, var(--ze-color-primary) 82%, #27465b);
 }
 
 .top-end,
 .bottom-start {
-  stop-color: color-mix(in srgb, var(--el-color-primary) 34%, white);
+  stop-color: color-mix(in srgb, var(--ze-color-primary) 34%, white);
 }
 
 .body-start {
-  stop-color: color-mix(in srgb, var(--el-color-primary) 78%, #315d78);
+  stop-color: color-mix(in srgb, var(--ze-color-primary) 78%, #315d78);
 }
 
 .body-end {
-  stop-color: color-mix(in srgb, var(--el-color-primary) 42%, white);
+  stop-color: color-mix(in srgb, var(--ze-color-primary) 42%, white);
 }
 
 .core-start {
-  stop-color: color-mix(in srgb, var(--el-color-primary) 26%, #102836);
+  stop-color: color-mix(in srgb, var(--ze-color-primary) 26%, #102836);
 }
 
 .core-end {
-  stop-color: color-mix(in srgb, var(--el-color-primary) 48%, #315b72);
+  stop-color: color-mix(in srgb, var(--ze-color-primary) 48%, #315b72);
 }
 </style>

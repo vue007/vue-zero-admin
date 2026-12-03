@@ -12,13 +12,13 @@
         </ze-form-item>
 
         <ze-form-item class="mla mr0!">
-          <el-upload :show-file-list="false" :http-request="handleUpload" :accept="uploadAccept">
-            <el-button type="primary" plain @click="uploadAccept = ''">上传文件</el-button>
-          </el-upload>
-          <el-upload :show-file-list="false" :http-request="handleUpload" accept="image/*">
-            <el-button type="primary" plain @click="uploadAccept = 'image/*'">上传图片</el-button>
-          </el-upload>
-          <el-button @click="router.push('/system/oss/config')">配置管理</el-button>
+          <UiUpload :show-file-list="false" :http-request="handleUpload" :accept="uploadAccept">
+            <UiButton type="primary" plain @click="uploadAccept = ''">上传文件</UiButton>
+          </UiUpload>
+          <UiUpload :show-file-list="false" :http-request="handleUpload" accept="image/*">
+            <UiButton type="primary" plain @click="uploadAccept = 'image/*'">上传图片</UiButton>
+          </UiUpload>
+          <UiButton @click="router.push('/system/oss/config')">配置管理</UiButton>
         </ze-form-item>
       </ze-form>
     </template>
@@ -40,7 +40,7 @@
       :filterColVR="filterColRef"
     >
       <template #col-url="{ row }">
-        <el-image
+        <UiImage
           v-if="isImage(row.fileSuffix)"
           class="h-60 w-60"
           fit="cover"
@@ -48,7 +48,7 @@
           :preview-src-list="[row.url]"
           preview-teleported
         />
-        <el-link v-else type="primary" :href="row.url" target="_blank">{{ row.url }}</el-link>
+        <UiLink v-else type="primary" :href="row.url" target="_blank">{{ row.url }}</UiLink>
       </template>
 
       <ze-table-column fixed="right" label="操作" width="150px" headerAlign="center">
@@ -71,11 +71,13 @@
 </template>
 
 <script setup lang="ts">
+import { UiUpload, UiButton, UiImage, UiLink } from '@/components/primitives'
+import { Message } from '@/lib/feedback'
 import { ossApi } from '@/api/_index'
 import type { OssQuery, OssVO } from '@/api/sys/oss.types'
 import type { ZeFormInstance } from '@/components/types/form'
 import { toReactive, watchDebounced } from '@vueuse/core'
-import type { UploadRequestOptions } from 'element-plus'
+import type { UploadRequestOptions } from '@/components/types/ui'
 
 const router = useRouter()
 const searchFormRef = ref<ZeFormInstance>()
@@ -87,11 +89,9 @@ const [searchForm, searchFormItems] = useForm({
 })
 watchDebounced(searchForm, () => refresh(), { deep: true, debounce: 666, maxWait: 3000 })
 
-const [listData, refresh, pagination, loading] = useTable<OssQuery, OssVO>(
-  ossApi.listOss,
-  toReactive(searchForm),
-  { immediate: true },
-)
+const [listData, refresh, pagination, loading] = useTable<OssQuery, OssVO>(ossApi.listOss, toReactive(searchForm), {
+  immediate: true,
+})
 
 const [tableRef, filterColRef] = [ref(), ref()]
 const reset = () => (searchFormRef.value?.resetFields(), nextTick(() => refresh()))
@@ -99,7 +99,7 @@ const reset = () => (searchFormRef.value?.resetFields(), nextTick(() => refresh(
 const uploadAccept = ref('')
 const handleUpload = ({ file }: UploadRequestOptions) =>
   ossApi.uploadOss(file).then(() => {
-    ElMessage.success('上传成功')
+    Message.success('上传成功')
     refresh()
   })
 

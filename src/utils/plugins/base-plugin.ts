@@ -1,31 +1,23 @@
-import { h, render, type Plugin } from 'vue'
-import { ElTooltip } from 'element-plus'
-import { isString, merge } from 'es-toolkit'
-
-const tooltip = (el: HTMLElement, value: string | any) => {
-  const attrs = { content: '' }
-  merge(attrs, {
-    placement: 'top',
-    trigger: 'hover',
-    effect: 'dark',
-    virtualRef: el,
-    ...(isString(value) ? { content: value } : value),
-  })
-
-  if (attrs.content) {
-    const nVNode = h(ElTooltip, attrs)
-    const dom = document.createElement('span')
-    render(nVNode, dom)
-  }
-}
-
+import type { Plugin } from 'vue'
 export const basePlugin: Plugin = {
-  install: (app, options) => {
-    // options // keep line
-
+  install(app) {
     app.directive('tooltip', {
-      // mounted: (el, { value }) => tooltip(el, value),
-      updated: (el, { value }) => tooltip(el, value),
+      mounted(el, { value }) {
+        el.title = typeof value === 'string' ? value : value?.content || ''
+      },
+      updated(el, { value }) {
+        el.title = typeof value === 'string' ? value : value?.content || ''
+      },
+    })
+    app.directive('loading', {
+      mounted(el, { value }) {
+        el.setAttribute('aria-busy', String(!!value))
+        el.classList.toggle('is-loading', !!value)
+      },
+      updated(el, { value }) {
+        el.setAttribute('aria-busy', String(!!value))
+        el.classList.toggle('is-loading', !!value)
+      },
     })
   },
 }

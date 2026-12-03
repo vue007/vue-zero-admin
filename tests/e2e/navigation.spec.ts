@@ -11,20 +11,21 @@ test.describe('授权菜单与导航', () => {
 
     const menu = page.locator('#layout-aside-menu')
     await expect(menu.getByText('系统管理', { exact: true })).toBeVisible()
-    await expect(menu.locator('.el-sub-menu.is-active')).toHaveCount(1)
-    await menu.getByRole('menuitem', { name: '系统管理' }).click()
+    await expect(menu.locator('.ui-sub-menu.is-active')).toHaveCount(1)
     await expect(menu.getByText('用户管理', { exact: true })).toBeVisible()
     await expect(menu.getByText('参数设置', { exact: true })).toBeVisible()
     await expect(menu.getByText('个人中心', { exact: true })).toHaveCount(0)
 
-    const activeItem = page.locator('#layout-aside-menu .el-menu-item.is-active')
+    const activeItem = page.locator('#layout-aside-menu .ui-menu-item.is-active')
     await expect(activeItem).toContainText('参数设置')
     await expect(page.locator('.page-breadcrumb')).toContainText('系统管理')
     await expect(page.locator('.page-breadcrumb')).toContainText('参数设置')
 
     await page.locator('.collapse-action').click()
     await expect(page.locator('.layout-aside')).toHaveClass(/is-collapse/)
-    await expect(menu.locator('.el-sub-menu.is-active')).toHaveCount(1)
+    await expect(menu.locator('.ui-sub-menu.is-active')).toHaveCount(1)
+    await menu.getByRole('button', { name: 'Dashboard', exact: true }).click()
+    await expect(page).toHaveURL(/\/dashboard$/)
     expect(api.unhandled).toEqual([])
   })
 

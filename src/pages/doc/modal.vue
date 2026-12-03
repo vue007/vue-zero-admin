@@ -2,11 +2,11 @@
   <VPage>
     <template #header>弹窗</template>
 
-    <el-button @click="openBaseModal">open base modal</el-button>
-    <el-button @click="() => testModalRef.open()">TestModal.open</el-button>
-    <el-button @click="openTestModal1">函数式调用</el-button>
-    <!--<el-button @click="() => channelModalRef.open()">打开渠道管理</el-button>
-    <el-button @click="() => DialogContentRef.open()">打开自定义Dialog</el-button> -->
+    <UiButton @click="openBaseModal">open base modal</UiButton>
+    <UiButton @click="() => testModalRef.open()">TestModal.open</UiButton>
+    <UiButton @click="openTestModal1">函数式调用</UiButton>
+    <!--<UiButton @click="() => channelModalRef.open()">打开渠道管理</UiButton>
+    <UiButton @click="() => DialogContentRef.open()">打开自定义Dialog</UiButton> -->
     <template #footer></template>
   </VPage>
 
@@ -15,6 +15,7 @@
 </template>
 
 <script setup lang="tsx">
+import { UiButton } from '@/components/primitives'
 const modalFlag = ref(false)
 const openBaseModal = () => (modalFlag.value = true)
 
@@ -27,7 +28,7 @@ const toggleModalType = () => {
 const [testModalRef, TestModal] = useModal({
   title: '关闭前Title JS', // tip: 属性在js中优先级更高
   type: 'dialog',
-  content: () => <el-button onClick={toggleModalType}>toggleModalType</el-button>,
+  content: () => <UiButton onClick={toggleModalType}>toggleModalType</UiButton>,
   onConfirm: () => {
     testModalRef.value.setData({ visible: false })
     testModalRef.value.setData({ title: 'onConfirm 关闭后Title onConfirm' })

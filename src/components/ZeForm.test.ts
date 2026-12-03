@@ -1,75 +1,63 @@
 // @vitest-environment jsdom
-
-import { mount } from '@vue/test-utils'
-import { defineComponent, h, nextTick } from 'vue'
-import { describe, expect, it, vi } from 'vitest'
+import { mount, flushPromises } from '@vue/test-utils'
+import { describe, expect, it } from 'vitest'
+import { h } from 'vue'
+import i18n from '@/i18n'
 import ZeForm from './ZeForm.vue'
-
-const createFormStub = () => {
-  const api = {
-    clearValidate: vi.fn(),
-    validate: vi.fn().mockResolvedValue(true),
-  }
-  const component = defineComponent({
-    name: 'ElForm',
-    props: { model: { type: Object, default: () => ({}) } },
-    setup(_props, { attrs, expose, slots }) {
-      expose(api)
-      return () => h('form', attrs, slots.default?.())
-    },
-  })
-  return { api, component }
-}
-
-const FormItemStub = defineComponent({
-  name: 'ZeFormItem',
-  inheritAttrs: false,
-  props: { prop: String },
-  setup(props, { slots }) {
-    return () => h('div', { 'data-form-prop': props.prop }, slots.default?.())
-  },
-})
-
-describe('ZeForm', () => {
-  it('renders schema items while excluding hidden configuration', () => {
-    const form = createFormStub()
+import ZeFormItem from './ZeFormItem.vue'
+const global = { plugins: [i18n] }
+describe('ZeForm schema and validation', () => {
+  it('renders visible schema fields and validates required, email and callback rules', async () => {
     const wrapper = mount(ZeForm, {
       props: {
-        modelValue: { userName: 'admin', internalId: '1' },
+        modelValue: { name: '', email: 'bad', password: 'short' },
         items: [
-          { prop: 'userName', label: '用户名' },
-          { prop: 'internalId', label: '内部编号', hidden: true },
+          { prop: 'name', type: 'text', label: 'Name' },
+          { prop: 'email', type: 'text' },
+          { prop: 'password', type: 'text' },
+          { prop: 'internal', hidden: true },
         ],
+        rules: {
+          name: [{ required: true, message: 'Name required' }],
+          email: [{ type: 'email', message: 'Invalid email' }],
+          password: [{ validator: (_r, v, cb) => (v === 'correct' ? cb() : cb(new Error('Invalid password'))) }],
+        },
       },
-      global: { stubs: { 'el-form': form.component, 'ze-form-item': FormItemStub } },
+      global,
     })
-
-    expect(wrapper.findAll('[data-form-prop]').map((item) => item.attributes('data-form-prop'))).toEqual(['userName'])
+    await expect(wrapper.vm.validate()).rejects.toMatchObject({
+      name: 'Name required',
+      email: 'Invalid email',
+      password: 'Invalid password',
+    })
+    expect(wrapper.findAll('input')).toHaveLength(3)
+    wrapper.vm.setFields({ name: 'Ada', email: 'ada@example.com', password: 'correct' })
+    await expect(wrapper.vm.validate()).resolves.toBe(true)
+    expect(wrapper.find('[role=alert]').exists()).toBe(false)
   })
-
-  it('resets fields through v-model and clears validation after rendering', async () => {
-    const form = createFormStub()
-    const onUpdate = vi.fn()
+  it('resets to a cloned initial model and validates manually declared fields', async () => {
     const wrapper = mount(ZeForm, {
-      props: { modelValue: { userName: 'admin' }, 'onUpdate:modelValue': onUpdate },
-      global: { stubs: { 'el-form': form.component } },
+      props: { modelValue: { name: 'initial' } },
+      slots: { default: () => h(ZeFormItem, { type: 'text', prop: 'name', required: true }) },
+      global,
     })
-
-    ;(wrapper.vm as any).setFields({ userName: 'editor' })
-    await nextTick()
-
-    expect(onUpdate).toHaveBeenCalledWith({ userName: 'editor' })
-    expect(form.api.clearValidate).toHaveBeenCalledOnce()
+    wrapper.vm.setFields({ name: '' })
+    await expect(wrapper.vm.validate()).rejects.toBeDefined()
+    wrapper.vm.resetFields()
+    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([{ name: 'initial' }])
+    await flushPromises()
+    expect(wrapper.find('[role=alert]').exists()).toBe(false)
   })
-
-  it('preserves the original ElForm instance API on the enhanced component', async () => {
-    const form = createFormStub()
+  it('validates required multiselect values without treating trigger as a type constraint', async () => {
     const wrapper = mount(ZeForm, {
-      global: { stubs: { 'el-form': form.component } },
+      props: {
+        modelValue: { scopes: ['read'] },
+        rules: { scopes: [{ required: true, trigger: 'change', message: 'Choose a scope' }] },
+      },
+      global,
     })
-
-    await (wrapper.vm as any).validate()
-
-    expect(form.api.validate).toHaveBeenCalledOnce()
+    await expect(wrapper.vm.validate()).resolves.toBe(true)
+    wrapper.vm.setFields({ scopes: [] })
+    await expect(wrapper.vm.validate()).rejects.toMatchObject({ scopes: 'Choose a scope' })
   })
 })

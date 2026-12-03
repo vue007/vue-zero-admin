@@ -1,0 +1,394 @@
+@layer app {
+  body {
+    color: var(--foreground);
+    background: var(--background);
+    font-size: var(--ze-font-size-base);
+  }
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .ze-form--inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+  }
+  .ze-form-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+    min-width: 0;
+  }
+  .ze-form-item > label {
+    flex-shrink: 0;
+    width: var(--label-width, 100px);
+    padding-top: 9px;
+    text-align: right;
+  }
+  .ze-form--inline .ze-form-item {
+    margin: 0;
+  }
+  .ze-form--inline .ze-form-item > label {
+    width: auto;
+  }
+  .ze-form-item-control {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+  }
+  .ze-form--inline .ze-form-item-control {
+    position: relative;
+    flex: initial;
+  }
+  .ze-form-item-control > :is(.ze-input, .ui-select, .ui-tree-select) {
+    width: 100%;
+  }
+  .ze-form--inline :is(.ze-input, .ui-select) {
+    width: 200px;
+  }
+  .ze-input {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    width: 100%;
+  }
+  .ze-input > :is(input, textarea) {
+    flex: 1;
+    min-width: 0;
+  }
+  .ze-input-adornment {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+  }
+  .ze-input--textarea {
+    align-items: flex-start;
+  }
+  .field-error {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    font-size: 12px;
+    line-height: 16px;
+    display: block;
+    color: var(--destructive);
+    margin-top: 4px;
+  }
+  [aria-invalid='true'] {
+    border-color: var(--destructive);
+  }
+  .ze-table {
+    width: 100%;
+    min-width: 0;
+  }
+  .ze-table-scroll {
+    overflow: auto;
+    width: 100%;
+  }
+  .ze-table-cell {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 28px;
+  }
+  .ze-table-striped tbody tr:nth-child(even) {
+    background: var(--muted);
+  }
+  .ze-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 8px 0;
+  }
+  .ze-pagination .ui-select {
+    width: 85px;
+  }
+  .ze-pagination nav {
+    width: auto;
+  }
+  .ui-select {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 100px;
+    border: 1px solid var(--input);
+    border-radius: var(--radius);
+    padding: 0 10px;
+    background: var(--card);
+    height: 36px;
+  }
+  .ui-select:focus-within {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+  }
+  .ui-select-input {
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    color: inherit;
+  }
+  .ui-combobox-content {
+    z-index: 4000;
+    min-width: var(--reka-combobox-trigger-width);
+    max-height: 300px;
+    overflow: auto;
+    padding: 4px;
+    color: var(--popover-foreground);
+    background: var(--popover);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--ze-box-shadow-light);
+  }
+  .ui-combobox-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 4px;
+  }
+  .ui-combobox-item[data-highlighted] {
+    background: var(--muted);
+    outline: 0;
+  }
+  .ui-combobox-item[data-disabled] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .ui-checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: 12px;
+    cursor: pointer;
+  }
+  .ui-tree {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  .ui-tree ul {
+    list-style: none;
+    padding-left: 20px;
+  }
+  .ui-tree-node {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    border-radius: 4px;
+  }
+  .ui-tree-label {
+    text-align: left;
+    background: none;
+    border: 0;
+    color: inherit;
+    padding: 4px;
+    flex: 1;
+    white-space: nowrap;
+  }
+  .ui-tree-node:hover,
+  .ui-tree-node.is-current {
+    background: var(--muted);
+  }
+  .ui-tree-spacer {
+    width: 24px;
+    flex-shrink: 0;
+  }
+  .ui-tree-select {
+    min-width: 180px;
+    justify-content: space-between;
+  }
+  .ui-date-range {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 260px;
+  }
+  .ui-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+    overflow: hidden;
+  }
+  .ui-card-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .ui-card-body {
+    padding: 20px;
+  }
+  .ui-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1em;
+    height: 1em;
+  }
+  .ui-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--muted);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .ui-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ui-link {
+    color: var(--primary);
+    cursor: pointer;
+  }
+  .ui-divider {
+    border-top: 1px solid var(--border);
+    margin: 16px 0;
+  }
+  .ui-divider-vertical {
+    display: inline-block;
+    height: 1em;
+    border-top: 0;
+    border-left: 1px solid var(--border);
+    margin: 0 8px;
+  }
+  .ui-empty {
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--muted-foreground);
+  }
+  .ui-descriptions {
+    display: grid;
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+    margin: 0;
+  }
+  .ui-descriptions-item {
+    display: flex;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    min-width: 0;
+  }
+  .ui-descriptions dt {
+    background: var(--muted);
+    padding: 10px;
+    min-width: 100px;
+  }
+  .ui-descriptions dd {
+    padding: 10px;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .ui-row {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .ui-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ui-breadcrumb > * + *::before {
+    content: '/';
+    padding-right: 8px;
+    opacity: 0.5;
+  }
+  .ui-menu-item,
+  .ui-sub-menu__title {
+    display: flex;
+    align-items: center;
+    width: calc(100% - 24px);
+    gap: 8px;
+    background: transparent;
+    color: inherit;
+    border: 0;
+    text-align: left;
+    padding: 8px 12px;
+  }
+  .ui-sub-menu-content {
+    padding-left: 12px;
+  }
+  .ui-menu--collapse .ui-menu-item > span:not(.ui-icon, .menu-item-dot),
+  .ui-menu--collapse .ui-sub-menu__title > span:not(.ui-icon, .menu-item-dot) {
+    display: none;
+  }
+  .ui-menu--collapse .ui-sub-menu-content {
+    padding-left: 0;
+  }
+  .ui-tabs-list {
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+    overflow: auto;
+  }
+  .ui-tab-trigger {
+    background: transparent;
+    color: var(--muted-foreground);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 12px 16px;
+    white-space: nowrap;
+  }
+  .ui-tab-trigger[data-state='active'] {
+    color: var(--primary);
+    border-color: var(--primary);
+  }
+  .is-loading {
+    opacity: 0.65;
+    cursor: progress;
+  }
+  .ui-tag[data-type='success'] {
+    color: var(--ze-color-success);
+  }
+  .ui-tag[data-type='warning'] {
+    color: var(--ze-color-warning);
+  }
+  @media (max-width: 767px) {
+    .ze-form-item {
+      flex-wrap: wrap;
+    }
+    .ze-form-item > label {
+      width: auto;
+      text-align: left;
+    }
+    .ze-form-item-control {
+      position: relative;
+      flex-basis: 100%;
+    }
+    .ze-form--inline .ze-form-item-control {
+      position: relative;
+      flex-basis: auto;
+    }
+    .ui-descriptions {
+      grid-template-columns: 1fr !important;
+    }
+    .ui-descriptions-item {
+      grid-column: auto !important;
+    }
+  }
+}

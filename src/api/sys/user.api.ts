@@ -123,7 +123,9 @@ export function updateUserProfile(data: UserProfileForm): ApiPromise<void> {
  * @param oldPassword 旧密码
  * @param newPassword 新密码
  */
-export function updateUserPwd(data: Pick<import('./user.type').ResetPwdForm, 'oldPassword' | 'newPassword'>): ApiPromise<void> {
+export function updateUserPwd(
+  data: Pick<import('./user.type').ResetPwdForm, 'oldPassword' | 'newPassword'>,
+): ApiPromise<void> {
   return fetch({
     url: '/system/user/profile/updatePwd',
     method: 'put',

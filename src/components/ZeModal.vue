@@ -5,8 +5,10 @@
     v-bind="$attrs"
     v-model="model"
     @close="close"
+    @closed="emit('closed')"
     :size="$attrs.size || $attrs.width"
     :append-to-body="props.appendToBody"
+    :busy="opening"
     @submit.prevent
   >
     <template #header>
@@ -16,7 +18,7 @@
     </template>
 
     <template #default>
-      <slot></slot>
+      <fieldset :disabled="opening"><slot></slot></fieldset>
     </template>
 
     <template #footer>
@@ -24,8 +26,13 @@
         <div v-if="options.showAction" class="modal-footer">
           <ze-actions
             :actions="[
-              { content: t('base.cancel'), onClick: () => close() },
-              { content: t('base.confirm'), type: 'primary', onClick: (e?: Event) => handleConfirm(e), loading: submitting },
+              { content: t('base.cancel'), onClick: () => close(), disabled: opening },
+              {
+                content: t('base.confirm'),
+                type: 'primary',
+                onClick: (e?: Event) => handleConfirm(e),
+                loading: submitting || opening,
+              },
             ]"
           />
         </div>
@@ -35,16 +42,17 @@
 </template>
 
 <script lang="tsx" setup>
-import { ElDialog, ElDrawer } from 'element-plus'
+import { Message } from '@/lib/feedback'
+import { UiDialog, UiDrawer } from './primitives'
 import { isUndefined } from 'es-toolkit'
 import { ZE_MODAL_FORM_KEY, type ZeFormInstance } from './types/form'
 let { t } = useI18nLocal()
 
 const modalForm = ref<ZeFormInstance>()
 provide(ZE_MODAL_FORM_KEY, modalForm)
-const emit = defineEmits(['open', 'close', 'confirm', 'cancel'])
+const emit = defineEmits(['open', 'close', 'closed', 'confirm', 'cancel'])
 
-const WrapComp = computed(() => (options.type === 'drawer' ? ElDrawer : ElDialog))
+const WrapComp = computed(() => (options.type === 'drawer' ? UiDrawer : UiDialog))
 
 const model = defineModel<any>()
 const props = defineProps({
@@ -54,6 +62,7 @@ const props = defineProps({
   readonly: { type: Boolean, default: () => false },
   submitting: { type: Boolean, default: () => false },
   footerConfirmTxt: { type: String, default: () => undefined },
+  load: { type: Function as PropType<(data?: any) => unknown | Promise<unknown>> },
   appendToBody: { type: Boolean, default: true },
 })
 
@@ -79,15 +88,20 @@ const getData = () => {
   }
 }
 
-const open = (data: object | undefined = undefined) => {
-  emit('open', data)
+const opening = ref(false)
+let openVersion = 0
+const open = async (data: object | undefined = undefined) => {
+  const version = ++openVersion
+  opening.value = true
   model.value = true
-
-  nextTick(() => {
-    if (modalForm.value) {
-      modalForm.value.setFields(data)
-    }
-  })
+  emit('open', data)
+  try {
+    await nextTick()
+    modalForm.value?.setFields(data)
+    await props.load?.(data)
+  } finally {
+    if (version === openVersion) opening.value = false
+  }
 }
 
 const close = (e?: Event) => {
@@ -98,12 +112,13 @@ const close = (e?: Event) => {
 }
 
 const handleConfirm = async (e?: Event) => {
+  if (opening.value || props.submitting) return
   if (modalForm.value) {
     try {
       await modalForm.value?.validate()
       emit('confirm', e)
     } catch (error) {
-      ElMessage.error('请检查表单内容')
+      Message.error(t('base.validationFailed'))
       console.warn(error)
     }
   } else {
@@ -119,21 +134,21 @@ defineExpose({ toggle, open, close, setData, getData, confirm: handleConfirm, fo
 <!-- global style -->
 <style lang="scss">
 .modal-dialog {
-  .el-dialog {
+  .ui-dialog {
     height: auto;
     width: auto;
     max-height: 50vh;
     overflow-y: scroll;
   }
 
-  &.el-drawer {
+  &.ui-drawer {
     .modal-footer {
       display: flex;
       min-height: 40px;
       margin-top: 40px;
       bottom: 0;
     }
-    .el-drawer__header {
+    .ui-drawer__header {
       margin-bottom: unset;
     }
   }
@@ -150,7 +165,7 @@ defineExpose({ toggle, open, close, setData, getData, confirm: handleConfirm, fo
     justify-content: end;
     gap: 12px;
 
-    .el-button {
+    .ui-button {
       margin-left: unset;
     }
   }

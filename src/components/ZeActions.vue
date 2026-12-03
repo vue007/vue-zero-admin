@@ -2,26 +2,27 @@
   <template v-for="(item, index) in listActions" :key="getActionKey(item, index, 'inline')">
     <Action v-bind="item" />
   </template>
-  <el-tooltip v-if="hasMoreActions" content="更多操作" placement="top" effect="dark">
-    <el-dropdown :hide-on-click="false" trigger="click">
+  <UiTooltip v-if="hasMoreActions" content="更多操作" placement="top" effect="dark">
+    <UiDropdown :hide-on-click="false" trigger="click">
       <ActionButton icon="el-more" type="primary" text></ActionButton>
 
       <template #dropdown>
-        <el-dropdown-menu>
-          <el-dropdown-item
+        <UiDropdownMenu>
+          <UiDropdownItem
             v-for="(item, index) in moreActions"
             :key="getActionKey(item, index, 'overflow')"
             class="ze-action-dropdown-item"
           >
             <Action v-bind="item" :is-more-action="true" />
-          </el-dropdown-item>
-        </el-dropdown-menu>
+          </UiDropdownItem>
+        </UiDropdownMenu>
       </template>
-    </el-dropdown>
-  </el-tooltip>
+    </UiDropdown>
+  </UiTooltip>
 </template>
 
 <script setup lang="tsx">
+import { UiTooltip, UiDropdown, UiDropdownMenu, UiDropdownItem, UiPopconfirm, UiButton } from '@/components/primitives'
 import { omit } from 'es-toolkit'
 import SvgIcon from './SvgIcon.vue'
 import { mergeProps, type PropType } from 'vue'
@@ -36,7 +37,7 @@ const PopconfirmButton = (action: ActionRenderProps) => {
   const confirm = typeof action.confirm === 'object' ? action.confirm : {}
   const referenceAction = omit(action, ['onClick']) as ActionRenderProps
   return (
-    <el-popconfirm
+    <UiPopconfirm
       key={`${action.content ?? ''}:${action.tip ?? ''}`}
       title={confirm.title ?? `确定要${action.content || action.tip || '操作'}吗？`}
       placement={confirm.placement ?? 'top'}
@@ -47,18 +48,18 @@ const PopconfirmButton = (action: ActionRenderProps) => {
       {{
         reference: () => <span>{action.tip ? TipButton(referenceAction) : ActionButton(referenceAction)}</span>,
       }}
-    </el-popconfirm>
+    </UiPopconfirm>
   )
 }
 
 const TipButton = (action: ActionRenderProps) => (
-  <el-tooltip key={action.tip} content={action.tip} placement="top">
+  <UiTooltip key={action.tip} content={action.tip} placement='top'>
     <ActionButton {...action} />
-  </el-tooltip>
+  </UiTooltip>
 )
 
 const ActionButton = (action: ActionRenderProps) => (
-  <el-button
+  <UiButton
     ref={action.onRef}
     {...omit(mergeProps(options.value, action), UNBUTTON_PROPS)}
     class={`ze-action p10! ${action.text || options.value?.text ? 'ml0!' : 'ml8!'}`}
@@ -67,7 +68,7 @@ const ActionButton = (action: ActionRenderProps) => (
       icon: action.icon ? () => action.icon && <SvgIcon name={action.icon} /> : undefined,
       default: action.content ? () => action.content : undefined,
     }}
-  </el-button>
+  </UiButton>
 )
 
 const props = defineProps({
@@ -102,8 +103,8 @@ const getActionKey = (item: ZeActionItem, index: number, group: string) =>
 </style>
 <style lang="scss">
 .ze-action-dropdown-item {
-  .el-tooltip__trigger,
-  .el-button {
+  .ui-tooltip__trigger,
+  .ui-button {
     margin-left: unset !important;
     width: 100%;
     height: 100%;

@@ -195,9 +195,7 @@ function flattenMenus(routes: any[], basePath = '', breadcrumb: any[] = []) {
     if (route.meta?.title) _nb.push(route.meta.title)
     if (route.children?.length)
       stack.push(
-        ...route.children
-          .filter(Boolean)
-          .map((child) => ({ route: child, fullPath: currentPath, breadcrumb: _nb })),
+        ...route.children.filter(Boolean).map((child) => ({ route: child, fullPath: currentPath, breadcrumb: _nb })),
       )
     else list.push({ ...route, path: currentPath, meta: { ...route.meta, breadcrumb: _nb } })
   }

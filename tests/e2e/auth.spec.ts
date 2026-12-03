@@ -12,7 +12,7 @@ test.describe('认证核心流程', () => {
     await page.getByPlaceholder('请输入密码').clear()
     await page.getByRole('button', { name: '立即登录' }).click()
 
-    await expect(page.getByText('请输入您的账号')).toBeVisible()
+    await expect(page.getByText('请输入您的账号', { exact: true })).toBeVisible()
     await expect(page.getByText('请输入您的密码')).toBeVisible()
     await expect(page.getByText('请输入验证码')).toBeVisible()
     expect(findApiCall(api, 'POST', '/auth/login')).toBeUndefined()

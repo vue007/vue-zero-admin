@@ -77,6 +77,7 @@
 </template>
 
 <script setup lang="ts">
+import { Message } from '@/lib/feedback'
 import { loginInfoApi } from '@/api/_index'
 import type { LoginInfoQuery, LoginInfoVO } from '@/api/monitor/logininfor.types'
 import type { ZeFormInstance } from '@/components/types/form'
@@ -158,9 +159,9 @@ const handleExport = async () => {
   exporting.value = true
   try {
     downloadBlob(await loginInfoApi.exportLoginInfo(queryParams.value), 'login-log.xlsx')
-    ElMessage.success(t('exportSuccess'))
+    Message.success(t('exportSuccess'))
   } catch {
-    ElMessage.error(t('exportFailed'))
+    Message.error(t('exportFailed'))
   } finally {
     exporting.value = false
   }

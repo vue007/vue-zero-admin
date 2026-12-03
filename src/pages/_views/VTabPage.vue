@@ -1,14 +1,14 @@
 <template>
   <VPage class="pt-6!">
     <template #header>
-      <el-tabs v-model="indexTab" @tab-click="handleTabClick">
-        <el-tab-pane
+      <UiTabs v-model="indexTab" @tab-click="handleTabClick">
+        <UiTabPane
           v-for="(tab, index) in authTabs"
           :key="index"
           :label="tab.label"
           :name="`${props.prefix}${tab.path === 'index' ? '' : '-' + tab.path}`"
-        ></el-tab-pane>
-      </el-tabs>
+        ></UiTabPane>
+      </UiTabs>
     </template>
 
     <slot></slot>
@@ -17,7 +17,8 @@
 </template>
 
 <script lang="ts" setup>
-import type { TabsPaneContext } from 'element-plus'
+import { UiTabs, UiTabPane } from '@/components/primitives'
+import type { TabsPaneContext } from '@/components/types/ui'
 
 type TabPageItem = {
   label: string
@@ -56,7 +57,7 @@ const handleTabClick = (tab: TabsPaneContext) => {
 }
 </script>
 <style lang="scss" scoped>
-:deep(.el-tabs__header) {
+:deep(.ui-tabs__header) {
   margin-bottom: 0;
 }
 </style>

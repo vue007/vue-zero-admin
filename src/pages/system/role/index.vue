@@ -35,7 +35,7 @@
       :filterColVR="filterColRef"
     >
       <template #col-status="{ row }">
-        <el-switch v-model="row.status" active-value="0" inactive-value="1" @click="() => handleStatusChange(row)" />
+        <UiSwitch v-model="row.status" active-value="0" inactive-value="1" @click="() => handleStatusChange(row)" />
       </template>
 
       <ze-table-column fixed="right" label="操作" width="150px" headerAlign="center" :show-overflow-tooltip="false">
@@ -64,11 +64,11 @@
       <template #item-menuIds>
         <ze-form-item label="菜单权限" prop="menuIds">
           <div>
-            <el-checkbox v-model="menuExpand">展开/折叠</el-checkbox>
-            <el-checkbox v-model="menuNodeAll">全选/全不选</el-checkbox>
-            <el-checkbox v-model="editForm.menuCheckStrictly">父子联动</el-checkbox>
+            <UiCheckbox v-model="menuExpand">展开/折叠</UiCheckbox>
+            <UiCheckbox v-model="menuNodeAll">全选/全不选</UiCheckbox>
+            <UiCheckbox v-model="editForm.menuCheckStrictly">父子联动</UiCheckbox>
           </div>
-          <el-tree
+          <UiTree
             ref="menuRef"
             class="min-h-300 max-h-40vh min-w280 of-auto p10 border border-solid border-gray-200"
             :check-strictly="!editForm.menuCheckStrictly"
@@ -79,7 +79,7 @@
             multiple
             show-checkbox
             @check-change="setMenuIds"
-          ></el-tree>
+          ></UiTree>
         </ze-form-item>
       </template>
     </ze-form>
@@ -90,11 +90,11 @@
       <template #item-deptIds v-if="scopeForm.dataScope === '2'">
         <ze-form-item label="数据权限" prop="menuIds">
           <div class="wfull">
-            <el-checkbox v-model="deptExpand">展开/折叠</el-checkbox>
-            <el-checkbox v-model="deptNodeAll">全选/全不选</el-checkbox>
-            <el-checkbox v-model="scopeForm.deptCheckStrictly">父子联动</el-checkbox>
+            <UiCheckbox v-model="deptExpand">展开/折叠</UiCheckbox>
+            <UiCheckbox v-model="deptNodeAll">全选/全不选</UiCheckbox>
+            <UiCheckbox v-model="scopeForm.deptCheckStrictly">父子联动</UiCheckbox>
           </div>
-          <el-tree
+          <UiTree
             ref="deptRef"
             class="min-h-300 max-h-40vh min-w280 of-auto p10 border border-solid border-gray-200"
             :check-strictly="!scopeForm.deptCheckStrictly"
@@ -105,7 +105,7 @@
             multiple
             show-checkbox
             @check-change="setDeptIds"
-          ></el-tree>
+          ></UiTree>
         </ze-form-item>
       </template>
     </ze-form>
@@ -113,6 +113,8 @@
 </template>
 
 <script setup lang="ts">
+import { UiSwitch, UiCheckbox, UiTree } from '@/components/primitives'
+import { Message, MessageBox } from '@/lib/feedback'
 import { menuApi, roleApi } from '@/api/_index'
 import type { ZeFormInstance } from '@/components/types/form'
 import { RoleScopeEnumList } from '@/constants/role.enum'
@@ -264,11 +266,11 @@ const [scopeForm, scopeFormItems, scopeFormRules] = useForm({
 const handleStatusChange = (row) => {
   const text = row.status === '0' ? '启用' : '停用'
   const cancel = () => (row.status = row.status === '0' ? '1' : '0')
-  ElMessageBox.confirm(`确定要${text} ${row.roleName} 角色吗？`, { type: 'warning' })
+  MessageBox.confirm(`确定要${text} ${row.roleName} 角色吗？`, { type: 'warning' })
     .then(() => {
       roleApi
         .changeRoleStatus(row)
-        .then(() => ElMessage.success(`${text}成功`))
+        .then(() => Message.success(`${text}成功`))
         .catch(() => cancel())
     })
     .catch(() => cancel())

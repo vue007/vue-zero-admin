@@ -5,6 +5,7 @@ import { defineComponent, h, inject, nextTick, onMounted } from 'vue'
 import { describe, expect, it, vi } from 'vitest'
 import { ZE_MODAL_FORM_KEY } from './types/form'
 import ZeModal from './ZeModal.vue'
+import i18n from '@/i18n'
 
 const ModalShellStub = defineComponent({
   name: 'ModalShell',
@@ -35,19 +36,19 @@ const ActionsStub = defineComponent({
 })
 
 const globalStubs = {
-  ElDialog: ModalShellStub,
-  ElDrawer: ModalShellStub,
-  'el-dialog': ModalShellStub,
-  'el-drawer': ModalShellStub,
+  UiDialog: ModalShellStub,
+  UiDrawer: ModalShellStub,
+  'ui-dialog': ModalShellStub,
+  'ui-drawer': ModalShellStub,
   'ze-actions': ActionsStub,
 }
 
 describe('ZeModal', () => {
   it('teleports the overlay to body by default and still allows an explicit opt-out', () => {
-    const defaultWrapper = mount(ZeModal, { global: { stubs: globalStubs } })
+    const defaultWrapper = mount(ZeModal, { global: { plugins: [i18n], stubs: globalStubs } })
     const inlineWrapper = mount(ZeModal, {
       props: { appendToBody: false },
-      global: { stubs: globalStubs },
+      global: { plugins: [i18n], stubs: globalStubs },
     })
 
     expect(defaultWrapper.get('[data-modal-shell]').attributes('data-append-to-body')).toBe('true')
@@ -72,7 +73,7 @@ describe('ZeModal', () => {
     const wrapper = mount(ZeModal, {
       props: { modelValue: false },
       slots: { default: () => h(FormProbe) },
-      global: { stubs: globalStubs },
+      global: { plugins: [i18n], stubs: globalStubs },
     })
 
     ;(wrapper.vm as any).open({ userName: 'admin' })
@@ -100,7 +101,7 @@ describe('ZeModal', () => {
     })
     const wrapper = mount(ZeModal, {
       slots: { default: () => h(FormProbe) },
-      global: { stubs: globalStubs },
+      global: { plugins: [i18n], stubs: globalStubs },
     })
 
     await (wrapper.vm as any).confirm()
@@ -110,7 +111,7 @@ describe('ZeModal', () => {
   })
 
   it('switches presentation options without changing the caller API', async () => {
-    const wrapper = mount(ZeModal, { global: { stubs: globalStubs } })
+    const wrapper = mount(ZeModal, { global: { plugins: [i18n], stubs: globalStubs } })
 
     ;(wrapper.vm as any).setData({ type: 'drawer', showAction: false })
     await nextTick()

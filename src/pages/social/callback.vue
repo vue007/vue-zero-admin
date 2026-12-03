@@ -5,24 +5,21 @@
 <template>
   <AuthPageShell>
     <main class="social-callback-content" aria-live="polite">
-      <el-result :icon="status" :title="title" :sub-title="detail">
+      <UiResult :icon="status" :title="title" :sub-title="detail">
         <template v-if="status === 'error'" #extra>
-          <el-button type="primary" @click="router.replace(fallbackPath)">{{ t('back') }}</el-button>
+          <UiButton type="primary" @click="router.replace(fallbackPath)">{{ t('back') }}</UiButton>
         </template>
-      </el-result>
+      </UiResult>
     </main>
   </AuthPageShell>
 </template>
 
 <script setup lang="ts">
+import { UiResult, UiButton } from '@/components/primitives'
 import { baseApi } from '@/api/_index'
 import AuthPageShell from '@/components/AuthPageShell.vue'
 import { getToken, setToken } from '@/utils/auth'
-import {
-  clearSocialAuthContext,
-  getTenantIdFromSocialState,
-  readSocialAuthContext,
-} from '@/utils/social-auth'
+import { clearSocialAuthContext, getTenantIdFromSocialState, readSocialAuthContext } from '@/utils/social-auth'
 
 const { t } = useI18nLocal()
 const route = useRoute()
@@ -92,7 +89,7 @@ onMounted(async () => {
   min-height: 360px;
   place-items: center;
 
-  :deep(.el-result) {
+  :deep(.ui-result) {
     width: 100%;
     padding: 24px 0;
   }

@@ -1,6 +1,6 @@
 <template>
   <ze-form-item v-if="visible" v-bind="formItemProps">
-    <el-select
+    <UiSelect
       v-model="tenantId"
       class="v-tenant-selector"
       filterable
@@ -14,17 +14,18 @@
       @change="onChange"
       @visible-change="onVisibleChange"
     >
-      <el-option
+      <UiOption
         v-for="item in displayOptions"
         :key="item.tenantId"
         :label="formatTenantLabel(item)"
         :value="item.tenantId"
       />
-    </el-select>
+    </UiSelect>
   </ze-form-item>
 </template>
 
 <script setup lang="ts">
+import { UiSelect, UiOption } from '@/components/primitives'
 import { tenantApi } from '@/api/_index'
 import type { TenantOption } from '@/api/sys/tenant.types'
 import { useBaseStore } from '@/stores/base.module'

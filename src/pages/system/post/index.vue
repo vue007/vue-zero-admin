@@ -3,7 +3,7 @@
     <template #aside>
       <div class="pl-10 pb-20">
         <ze-input v-model="deptName" placeholder="请输入部门名称" prefix-icon="el-search" />
-        <el-tree
+        <UiTree
           ref="deptTreeRef"
           class="mt-10"
           node-key="id"
@@ -81,6 +81,7 @@
 </template>
 
 <script setup lang="ts">
+import { UiTree } from '@/components/primitives'
 import { postApi, userApi } from '@/api/_index'
 import type { DeptVO } from '@/api/sys/dept.type'
 import type { PostQuery, PostVO } from '@/api/sys/post.types'
@@ -116,9 +117,13 @@ const [searchForm, searchFormItems] = useForm({
 })
 watchDebounced(searchForm, () => refresh(), { deep: true, debounce: 666, maxWait: 3000 })
 
-const [tableData, refresh, pagination, loading] = useTable<PostQuery, PostVO>(postApi.listPost, toReactive(searchForm), {
-  immediate: true,
-})
+const [tableData, refresh, pagination, loading] = useTable<PostQuery, PostVO>(
+  postApi.listPost,
+  toReactive(searchForm),
+  {
+    immediate: true,
+  },
+)
 
 const [tableRef, filterColRef] = [ref(), ref()]
 const reset = () => {

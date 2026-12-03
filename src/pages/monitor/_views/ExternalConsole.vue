@@ -4,7 +4,7 @@
       <div class="flex items-center justify-between gap-12 w-full px-20 pt-16">
         <div>
           <div class="text-16 font-600">{{ title }}</div>
-          <div class="mt-4 text-13 color-[var(--el-text-color-secondary)]">{{ description }}</div>
+          <div class="mt-4 text-13 color-[var(--ze-text-color-secondary)]">{{ description }}</div>
         </div>
         <ze-actions
           :actions="[
@@ -26,11 +26,12 @@
         @load="loading = false"
       />
     </div>
-    <el-empty v-else :description="t('notConfigured')" />
+    <UiEmpty v-else :description="t('notConfigured')" />
   </VPage>
 </template>
 
 <script setup lang="ts">
+import { UiEmpty } from '@/components/primitives'
 const props = defineProps<{
   title: string
   description: string
@@ -79,8 +80,8 @@ const openWindow = () => {
   margin-top: 14px;
   height: calc(100vh - 174px);
   min-height: 520px;
-  border: 1px solid var(--el-border-color-light);
-  border-radius: var(--el-border-radius-base);
+  border: 1px solid var(--ze-border-color-light);
+  border-radius: var(--ze-border-radius-base);
   overflow: hidden;
 }
 
@@ -88,7 +89,7 @@ const openWindow = () => {
   display: block;
   width: 100%;
   height: 100%;
-  background: var(--el-bg-color);
+  background: var(--ze-bg-color);
 }
 </style>
 

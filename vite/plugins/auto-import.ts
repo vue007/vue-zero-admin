@@ -1,7 +1,5 @@
 import AutoImport from 'unplugin-auto-import/vite'
 
-import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
-
 export const vitePluginAutoImport = () =>
   AutoImport({
     include: [/\.[tj]sx?$/, /\.vue$/, /\.vue\?vue/, /\.md$/],
@@ -13,5 +11,5 @@ export const vitePluginAutoImport = () =>
       globalsPropValue: true,
     },
     dts: './src/auto-imports.d.ts',
-    resolvers: [ElementPlusResolver()],
+    resolvers: [(name) => (['Message', 'MessageBox'].includes(name) ? { name, from: '@/lib/feedback' } : undefined)],
   })

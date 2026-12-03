@@ -222,6 +222,12 @@ export const installMockApi = async (page: Page, state: MockApiState) => {
       })
     }
 
+    if (call.method === 'GET' && path === '/auth/social/providers') return fulfill([])
+    if (call.method === 'GET' && path.endsWith('/client-options'))
+      return fulfill([
+        { authClientId: 1, clientKey: 'app', clientStatus: '0', grantTypeList: ['password'], deviceType: 'app' },
+      ])
+
     if (call.method === 'GET' && path === '/app/member/list') {
       return fulfill({
         rows: [
@@ -278,10 +284,7 @@ export const installMockApi = async (page: Page, state: MockApiState) => {
       })
     }
 
-    if (
-      call.method === 'GET' &&
-      (path === '/system/tenant/options' || path === '/system/tenant-app/tenant-options')
-    ) {
+    if (call.method === 'GET' && (path === '/system/tenant/options' || path === '/system/tenant-app/tenant-options')) {
       const keyword = (call.query.keyword || '').toLowerCase()
       return fulfill(
         [

@@ -29,7 +29,9 @@ export function getSocialAuthorizeUrl(source: string, tenantId: string, domain: 
   })
 }
 
-export function bindSocialAccount(data: Pick<SocialLoginForm, 'source' | 'socialCode' | 'socialState'>): ApiPromise<void> {
+export function bindSocialAccount(
+  data: Pick<SocialLoginForm, 'source' | 'socialCode' | 'socialState'>,
+): ApiPromise<void> {
   return fetch.post('/auth/social/callback', data)
 }
 

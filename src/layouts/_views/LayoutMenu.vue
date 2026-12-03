@@ -1,36 +1,36 @@
 <!-- <template>
   <Teleport :to="props.to" defer>
-    <el-menu
+    <UiMenu
       class="layout-menu"
       :defaultActive="menu.active"
       :collapse="menu.collapse"
       @select="handleMenuSelect"
       router
     >
-      <el-menu-item index="/">
-        <el-icon><svg-icon name="el-odometer" /></el-icon>
+      <UiMenuItem index="/">
+        <UiIcon><svg-icon name="el-odometer" /></UiIcon>
         <template #title>
           <span class="w-160">Dashboard</span>
         </template>
-      </el-menu-item>
+      </UiMenuItem>
 
-      <el-sub-menu index="/doc">
+      <UiSubMenu index="/doc">
         <template #title>
-          <el-icon><svg-icon name="el-cpu" /></el-icon>
+          <UiIcon><svg-icon name="el-cpu" /></UiIcon>
           <span>Demo</span>
         </template>
-        <el-menu-item index="/doc/icon">SvgIcon</el-menu-item>
-        <el-menu-item index="/doc/modal">Modal</el-menu-item>
-        <el-menu-item index="/doc/form">Form</el-menu-item>
-        <el-menu-item index="/doc/table">Table</el-menu-item>
-        <el-menu-item index="/doc/crud">CRUD</el-menu-item>
-      </el-sub-menu>
-    </el-menu>
+        <UiMenuItem index="/doc/icon">SvgIcon</UiMenuItem>
+        <UiMenuItem index="/doc/modal">Modal</UiMenuItem>
+        <UiMenuItem index="/doc/form">Form</UiMenuItem>
+        <UiMenuItem index="/doc/table">Table</UiMenuItem>
+        <UiMenuItem index="/doc/crud">CRUD</UiMenuItem>
+      </UiSubMenu>
+    </UiMenu>
   </Teleport>
 </template> -->
 <template>
   <Teleport :to="props.to" defer>
-    <el-menu
+    <UiMenu
       class="layout-menu"
       :defaultActive="menu.active"
       :collapse="menu.collapse"
@@ -39,35 +39,37 @@
       router
     >
       <LayoutMenuItem v-for="item in menuList" v-bind="item" :key="item.path"></LayoutMenuItem>
-    </el-menu>
+    </UiMenu>
   </Teleport>
 </template>
 
 <script setup lang="tsx">
+import { UiMenu, UiMenuItem, UiIcon, UiSubMenu } from '@/components/primitives'
 import { useBaseStore } from '@/stores/base.module'
 
 const LayoutMenuItem = (props) =>
   props?.children?.length ? (
-    <el-sub-menu index={props.path}>
+    <UiSubMenu index={props.path} aria-label={props.meta?.title}>
       {{
-        title: <LayoutMenuItemSpan {...props} />,
-        default: props.children.map((item) => (
-          <LayoutMenuItem key={item.path} {...item} path={`${props.path}/${item.path}`} />
-        )),
+        title: () => <LayoutMenuItemSpan {...props} />,
+        default: () =>
+          props.children.map((item) => (
+            <LayoutMenuItem key={item.path} {...item} path={`${props.path}/${item.path}`} />
+          )),
       }}
-    </el-sub-menu>
+    </UiSubMenu>
   ) : (
-    <el-menu-item index={props.path}>
+    <UiMenuItem index={props.path} aria-label={props.meta?.title}>
       <LayoutMenuItemSpan {...props} />
-    </el-menu-item>
+    </UiMenuItem>
   )
 
 const LayoutMenuItemSpan = (props) => (
   <>
     {props.meta?.icon ? (
-      <el-icon>
+      <UiIcon>
         <svg-icon name={props.meta.icon} />
-      </el-icon>
+      </UiIcon>
     ) : (
       <span class='menu-item-dot' aria-hidden='true' />
     )}
@@ -80,9 +82,7 @@ const route = useRoute()
 const baseStore = useBaseStore()
 const { menu, setting } = baseStore
 const filterVisibleMenus = (routes: any[] = []): any[] =>
-  routes
-    .filter((item) => !item.hidden)
-    .map((item) => ({ ...item, children: filterVisibleMenus(item.children) }))
+  routes.filter((item) => !item.hidden).map((item) => ({ ...item, children: filterVisibleMenus(item.children) }))
 const menuList = computed(() => filterVisibleMenus(menu.treeList))
 
 const props = defineProps({
@@ -112,9 +112,9 @@ onMounted(() => {
 
 <style lang="scss" scoped>
 .layout-menu {
-  --el-menu-text-color: var(--el-text-color-secondary);
-  --el-menu-hover-text-color: var(--el-text-color-primary);
-  --el-menu-hover-bg-color: var(--el-fill-color-light);
+  --ze-menu-text-color: var(--ze-text-color-secondary);
+  --ze-menu-hover-text-color: var(--ze-text-color-primary);
+  --ze-menu-hover-bg-color: var(--ze-fill-color-light);
 
   box-sizing: border-box;
   width: 100%;
@@ -123,48 +123,48 @@ onMounted(() => {
   margin-top: 12px;
 
   #{$size-large} {
-    font-size: var(--el-font-size-large);
+    font-size: var(--ze-font-size-large);
   }
   #{$size-small} {
-    font-size: var(--el-font-size-extra-small);
+    font-size: var(--ze-font-size-extra-small);
   }
-  :deep(.el-menu) {
+  :deep(.ui-menu) {
     background-color: unset;
   }
 
-  :deep(.el-menu-item:hover),
-  :deep(.el-sub-menu__title:hover) {
-    background-color: var(--el-menu-hover-bg-color);
-    color: var(--el-menu-hover-text-color);
+  :deep(.ui-menu-item:hover),
+  :deep(.ui-sub-menu__title:hover) {
+    background-color: var(--ze-menu-hover-bg-color);
+    color: var(--ze-menu-hover-text-color);
   }
 
-  :deep(.el-sub-menu.is-active > .el-sub-menu__title) {
-    color: var(--el-menu-active-color);
+  :deep(.ui-sub-menu.is-active > .ui-sub-menu__title) {
+    color: var(--ze-menu-active-color);
   }
 
-  :deep(.el-menu-item.is-active) {
-    background-color: var(--el-color-primary);
+  :deep(.ui-menu-item.is-active) {
+    background-color: var(--ze-color-primary);
     color: #fff;
-    box-shadow: 0 10px 15px rgba(var(--el-color-primary-rgb), 0.08);
+    box-shadow: 0 10px 15px rgba(var(--ze-color-primary-rgb), 0.08);
   }
 
   #{$theme-default} {
-    --el-menu-base-level-padding: 24px;
-    --el-menu-level-padding: 16px;
-    --el-menu-icon-width: 24px;
+    --ze-menu-base-level-padding: 24px;
+    --ze-menu-level-padding: 16px;
+    --ze-menu-icon-width: 24px;
 
     margin-top: 16px;
 
-    :deep(.el-menu-item),
-    :deep(.el-sub-menu__title) {
-      height: var(--el-menu-item-height);
+    :deep(.ui-menu-item),
+    :deep(.ui-sub-menu__title) {
+      height: var(--ze-menu-item-height);
       margin: 2px 12px;
       border-radius: 4px;
-      line-height: var(--el-menu-item-height);
+      line-height: var(--ze-menu-item-height);
     }
 
-    :deep(.el-menu-item > .el-icon),
-    :deep(.el-sub-menu__title > .el-icon:not(.el-sub-menu__icon-arrow)) {
+    :deep(.ui-menu-item > .ui-icon),
+    :deep(.ui-sub-menu__title > .ui-icon:not(.ui-sub-menu__icon-arrow)) {
       width: 24px;
       height: 24px;
       margin-right: 16px;
@@ -181,16 +181,16 @@ onMounted(() => {
   #{$theme-argon} {
     padding: 8px;
 
-    :deep(.el-menu-item),
-    :deep(.el-sub-menu__title) {
+    :deep(.ui-menu-item),
+    :deep(.ui-sub-menu__title) {
       margin: 2px 0;
       border-radius: 8px;
-      height: var(--el-menu-sub-item-height);
-      line-height: var(--el-menu-sub-item-height);
+      height: var(--ze-menu-sub-item-height);
+      line-height: var(--ze-menu-sub-item-height);
     }
 
-    :deep(.el-menu-item > .el-icon),
-    :deep(.el-sub-menu__title > .el-icon:not(.el-sub-menu__icon-arrow)) {
+    :deep(.ui-menu-item > .ui-icon),
+    :deep(.ui-sub-menu__title > .ui-icon:not(.ui-sub-menu__icon-arrow)) {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -199,7 +199,7 @@ onMounted(() => {
       margin-right: 10px;
       border-radius: 8px;
       background: color-mix(in srgb, currentColor 8%, transparent);
-      box-shadow: var(--el-box-shadow-lighter);
+      box-shadow: var(--ze-box-shadow-lighter);
       color: inherit;
       font-size: 18px;
 
@@ -209,7 +209,7 @@ onMounted(() => {
       }
     }
 
-    :deep(.el-sub-menu__icon-arrow) {
+    :deep(.ui-sub-menu__icon-arrow) {
       top: 50%;
       right: 14px;
       width: 16px;
@@ -228,34 +228,34 @@ onMounted(() => {
       }
     }
 
-    :deep(.el-menu-item.is-active) {
+    :deep(.ui-menu-item.is-active) {
       background: transparent;
-      color: var(--el-menu-active-color);
+      color: var(--ze-menu-active-color);
       box-shadow: none;
 
-      > .el-icon {
-        background: var(--el-color-primary);
+      > .ui-icon {
+        background: var(--ze-color-primary);
         color: #fff;
-        box-shadow: var(--el-box-shadow-light);
+        box-shadow: var(--ze-box-shadow-light);
       }
     }
   }
 
-  &.el-menu--collapse.el-menu--collapse {
+  &.ui-menu--collapse.ui-menu--collapse {
     width: 100%;
     padding: 4px;
 
-    :deep(.el-menu-item.el-menu-item),
-    :deep(.el-sub-menu__title.el-sub-menu__title) {
+    :deep(.ui-menu-item.ui-menu-item),
+    :deep(.ui-sub-menu__title.ui-sub-menu__title) {
       justify-content: center;
-      height: var(--el-menu-item-height);
+      height: var(--ze-menu-item-height);
       margin: 2px 4px;
       padding: 0 !important;
-      line-height: var(--el-menu-item-height);
+      line-height: var(--ze-menu-item-height);
     }
 
-    :deep(.el-menu-item > .el-icon),
-    :deep(.el-sub-menu__title > .el-icon:not(.el-sub-menu__icon-arrow)) {
+    :deep(.ui-menu-item > .ui-icon),
+    :deep(.ui-sub-menu__title > .ui-icon:not(.ui-sub-menu__icon-arrow)) {
       flex: 0 0 40px;
       width: 40px;
       height: 40px;
@@ -273,22 +273,22 @@ onMounted(() => {
       margin-left: auto;
     }
 
-    :deep(.el-sub-menu__icon-arrow) {
+    :deep(.ui-sub-menu__icon-arrow) {
       display: none;
     }
 
-    :deep(.el-sub-menu.is-active > .el-sub-menu__title > .el-icon:not(.el-sub-menu__icon-arrow)) {
+    :deep(.ui-sub-menu.is-active > .ui-sub-menu__title > .ui-icon:not(.ui-sub-menu__icon-arrow)) {
       box-sizing: border-box;
-      border: 1px solid var(--el-color-primary);
-      border-radius: var(--el-border-radius-base);
+      border: 1px solid var(--ze-color-primary);
+      border-radius: var(--ze-border-radius-base);
       background: transparent;
-      color: var(--el-color-primary);
+      color: var(--ze-color-primary);
       box-shadow: none;
     }
 
-    :deep(.el-sub-menu.is-active > .el-sub-menu__title > .menu-item-dot) {
-      color: var(--el-color-primary);
-      box-shadow: 0 0 0 6px rgba(var(--el-color-primary-rgb), 0.16);
+    :deep(.ui-sub-menu.is-active > .ui-sub-menu__title > .menu-item-dot) {
+      color: var(--ze-color-primary);
+      box-shadow: 0 0 0 6px rgba(var(--ze-color-primary-rgb), 0.16);
     }
   }
 

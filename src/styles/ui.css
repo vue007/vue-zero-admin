@@ -1,0 +1,75 @@
+@layer reset, theme, base, uno, components, utilities, app;
+@import './sanitize.css' layer(reset);
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@source "../components/ui";
+@source "../components/controls";
+
+@custom-variant dark (&:where([data-scheme="dark"], [data-scheme="dark"] *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--muted);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--muted);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--primary);
+}
+
+:root {
+  --background: var(--ze-bg-color-page);
+  --foreground: var(--ze-text-color-primary);
+  --card: var(--ze-bg-color);
+  --card-foreground: var(--foreground);
+  --primary: var(--ze-color-primary);
+  --primary-foreground: #fff;
+  --muted: var(--ze-fill-color-light);
+  --muted-foreground: var(--ze-text-color-secondary);
+  --border: var(--ze-border-color-light);
+  --input: var(--ze-border-color);
+  --destructive: var(--ze-color-danger);
+  --radius: 0.5rem;
+  --popover: var(--ze-bg-color-overlay);
+  --popover-foreground: var(--foreground);
+  --app-control-size: var(--ze-font-size-base);
+  --spacing: 0.25rem;
+}
+[data-size='small'] {
+  --app-control-size: 0.75rem;
+}
+[data-size='large'] {
+  --app-control-size: 1rem;
+}
+[data-sonner-toast][data-styled='true'] {
+  --normal-bg: var(--card);
+  --normal-text: var(--foreground);
+  --normal-border: var(--border);
+}
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-style: solid;
+    border-width: 0;
+  }
+}

@@ -1,4 +1,4 @@
-import type { TagProps } from 'element-plus'
+import type { TagProps } from '@/components/types/ui'
 import type { ApiPageForm } from '../_fetch'
 import type { BaseEntity } from '../_type'
 

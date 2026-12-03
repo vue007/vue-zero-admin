@@ -4,7 +4,7 @@ This template helps you build an admin application with Vue 3 and Vite Plus.
 
 TypeScript 6 \ Vue 3.5 \ Vue Router 5 \ Pinia 4 \ Axios \ Vite Plus 1.8 (Oxlint + Oxfmt + Vitest)
 
-Element Plus \ Sass \ Unocss \ Vue-i18n \ VueUse \ es-toolkit
+shadcn-vue \ Sass \ Unocss \ Vue-i18n \ VueUse \ es-toolkit
 
 ## Project Setup
 
@@ -123,17 +123,16 @@ export const useDemoStore = defineStore('demo', () => {
 })
 ```
 
-## 默认组件库 [Element Plus](https://element-plus.org/zh-CN/)
+## 默认组件库 [shadcn-vue](https://www.shadcn-vue.com/)
 
-- 默认自动导入
-- 全局导入组件
-  - [ElMessage](https://element-plus.org/zh-CN/component/message.html)
-  - [ElMessageBox](https://element-plus.org/zh-CN/component/message-box.html)
-  - [ElNotification](https://element-plus.org/zh-CN/component/notification.html)
-  - [ElLoading](https://element-plus.org/zh-CN/component/loading.html)
-- src/styles/theme/ 组件库主题目录
-- v-tooltip 指令方式使用 [ElTooltip](https://element-plus.org/zh-CN/component/tooltip.html)
-  - `<div v-tooltip="{ content: 'up up up' }">↑↑↑</div>`
+- `src/components/ui/` 保存 shadcn-vue 源码组件，基于 Reka UI，许可证随源码保留。
+- `src/components/primitives/` 适配现有业务属性；新页面可以直接导入 `ui/` 组件。
+- `ZeForm/ZeFormItem`、`ZeTable/ZeTableColumn`、`ZeModal` 和配套 Hooks 保留 Schema、字段推导及对象/元组解构用法。
+- 消息通知使用 `src/lib/feedback.ts` 的 `Message`，确认与输入对话框使用 `MessageBox`，由根组件统一挂载。
+- `src/styles/theme/` 管理偏好与主题色，`src/styles/ui.css` 将 `--ze-*` 映射到 shadcn 语义变量。
+- Tailwind 4 负责组件源码样式，UnoCSS 继续处理业务像素工具类；两者有独立 CSS 层。
+- 添加组件：`pnpm dlx shadcn-vue@latest add <组件名>`，配置见 `components.json`。
+- 适配边界、分支及验证说明见 [组件库迁移说明](docs/shadcn-migration.md)。
 
 ## 国际化 [vue-i18n](https://vue-i18n.intlify.dev/)
 
@@ -178,7 +177,7 @@ zh-TW:
 ### 主题化
 
 - 主题文件目录 @/styles/theme/\*
-- 使用[Element Plus设计规范](https://element-plus.org/zh-CN/resource/)
+- 使用 shadcn-vue 语义颜色与 Reka UI 无障碍交互
 - 同步sass变量 @/styles/vars.scss
 
 ### 原子化CSS引擎 [Unocss](https://unocss.dev/)

@@ -7,15 +7,16 @@ type Row = { id: number }
 
 describe('useTable', () => {
   it('reads custom row and total paths without mutating options', async () => {
-    const api = vi.fn((params: object) =>
-      Promise.resolve({
-        apiData: {
-          payload: {
-            items: [{ id: 1 }],
-            totalCount: 7,
+    const api = vi.fn(
+      (params: object) =>
+        Promise.resolve({
+          apiData: {
+            payload: {
+              items: [{ id: 1 }],
+              totalCount: 7,
+            },
           },
-        },
-      }) as unknown as ApiPromisePage<Row>,
+        }) as unknown as ApiPromisePage<Row>,
     )
     const options = {
       path: { data: 'payload.items', total: 'payload.totalCount' },

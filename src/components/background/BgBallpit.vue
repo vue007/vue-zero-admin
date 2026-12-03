@@ -27,12 +27,7 @@
         </filter>
       </defs>
 
-      <g
-        v-for="layer in layerConfigs"
-        :key="layer.id"
-        :data-depth="layer.id"
-        :filter="`url(#${layer.filterId})`"
-      >
+      <g v-for="layer in layerConfigs" :key="layer.id" :data-depth="layer.id" :filter="`url(#${layer.filterId})`">
         <circle
           v-for="ball in ballsByLayer[layer.id]"
           :key="ball.id"
@@ -172,9 +167,9 @@ let timeline = 0
 let lastTimestamp = 0
 
 const MOTION_STEPS = 8
-const MOTION_KEY_TIMES = Array.from({ length: MOTION_STEPS + 1 }, (_, index) =>
-  (index / MOTION_STEPS).toFixed(3),
-).join(';')
+const MOTION_KEY_TIMES = Array.from({ length: MOTION_STEPS + 1 }, (_, index) => (index / MOTION_STEPS).toFixed(3)).join(
+  ';',
+)
 const MOTION_KEY_SPLINES = Array.from({ length: MOTION_STEPS }, () => '0.45 0 0.55 1').join(';')
 
 function clamp(value: number, min: number, max: number) {
@@ -183,7 +178,9 @@ function clamp(value: number, min: number, max: number) {
 
 function toCssColor(value: NumericColor | undefined, fallback: string) {
   if (typeof value === 'number' && Number.isFinite(value)) {
-    return `#${Math.max(0, Math.min(0xffffff, Math.round(value))).toString(16).padStart(6, '0')}`
+    return `#${Math.max(0, Math.min(0xffffff, Math.round(value)))
+      .toString(16)
+      .padStart(6, '0')}`
   }
   if (typeof value === 'string' && value.trim()) return value
   return fallback
@@ -223,20 +220,13 @@ function createMotion(id: number) {
 }
 
 const canvasBg = computed(() =>
-  toCssColor(
-    props.backgroundColor ?? props.ambientColor,
-    props.dark ? '#05080e' : '#ffffff',
-  ),
+  toCssColor(props.backgroundColor ?? props.ambientColor, props.dark ? '#05080e' : '#ffffff'),
 )
 
 const palette = computed(() => {
-  const colors = (props.colors ?? [])
-    .map((color) => toCssColor(color, ''))
-    .filter(Boolean)
+  const colors = (props.colors ?? []).map((color) => toCssColor(color, '')).filter(Boolean)
 
-  const source = colors.length
-    ? colors
-    : ['#a78bfa', '#ffcdfd', '#ff7a59', '#8fe8ff', '#6ee7b7', '#fff08f']
+  const source = colors.length ? colors : ['#a78bfa', '#ffcdfd', '#ff7a59', '#8fe8ff', '#6ee7b7', '#fff08f']
   return Array.from({ length: 6 }, (_, index) => {
     const sourceIndex = Math.round((index / 5) * (source.length - 1))
     return source[sourceIndex]!

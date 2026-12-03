@@ -18,14 +18,7 @@
       ></ze-table>
 
       <template #content-footer>
-        <el-pagination
-          class="mla mt5"
-          v-show="total > 0"
-          v-model:page="pageNum"
-          v-model:limit="pageSize"
-          :total="total"
-          size="small"
-        />
+        <ZePagination class="mla mt5" v-show="total > 0" v-model="rolePagination" />
       </template>
     </VPage>
   </ConfigModal>
@@ -57,7 +50,13 @@ const { request: submit } = useApi(userApi.updateAuthRole, formData, {
 
 const [data, refresh, loading] = useApi(userApi.getAuthRole, formData)
 
-const [pageNum, pageSize, total] = [ref(1), ref(10), computed(() => data.value?.roles.length || 0)]
+const rolePagination = usePagination(() => {})
+const [pageNum, pageSize, total] = [
+  toRef(rolePagination, 'pageNo'),
+  toRef(rolePagination, 'pageSize'),
+  computed(() => data.value?.roles.length || 0),
+]
+watchEffect(() => rolePagination.setTotal(total.value))
 const tableData = computed(() =>
   data.value?.roles.slice((pageNum.value - 1) * pageSize.value, pageNum.value * pageSize.value),
 )

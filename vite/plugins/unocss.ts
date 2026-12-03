@@ -25,7 +25,10 @@ const vitePluginBreakpointsScss = () => ({
 
 const presets = [
   presetAttributify(),
-  presetWind(),
+  presetWind({
+    preflights: { reset: false, theme: false },
+    dark: { light: '[data-scheme=light]', dark: '[data-scheme=dark]' },
+  }),
   presetRemToPx({ baseFontSize: 4 }), // for px by default, like w-100 -> width:100px
 ]
 
@@ -35,16 +38,25 @@ export const vitePluginUnocss = () => {
   return [
     vitePluginBreakpointsScss(),
     UnoCSS({
+      outputToCssLayers: { cssLayerName: () => 'uno' },
       shortcuts: {
         'flex-center': 'flex items-center justify-center',
       },
       // 限制扫描范围，只处理业务源码，大幅减少扫描时间
       // 排除 node_modules、dist 等目录，只扫描 src 下的业务代码
+
       content: {
-        filesystem: ['src/**/*.{vue,ts,tsx,js,jsx}', './node_modules/primevue/**/*.{vue,ts,tsx,js,jsx}'],
+        pipeline: { exclude: ['node_modules/**', 'dist/**', /src\/components\/(ui|controls)\//] },
+        filesystem: ['src/**/*.{vue,ts,tsx,js,jsx}', '!src/components/ui/**', '!src/components/controls/**'],
       },
 
       presets,
+      // Legacy business utilities use pixels; shadcn's Tailwind spacing remains 4px.
+      postprocess: (utility) => {
+        utility.entries.forEach((entry) => {
+          if (typeof entry[1] === 'string') entry[1] = entry[1].replaceAll('var(--spacing)', '1px')
+        })
+      },
       theme: {
         breakpoints,
         spacing: {

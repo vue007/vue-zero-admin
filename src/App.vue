@@ -1,14 +1,15 @@
 <template>
-  <ElConfigProvider :locale="locale" :size="setting.size" :z-index="3000">
+  <TooltipProvider :delay-duration="200">
     <div class="app-root">
       <LayoutBackground />
       <component :is="currentLayout" />
     </div>
-  </ElConfigProvider>
+    <FeedbackHost />
+    <Toaster rich-colors />
+  </TooltipProvider>
 </template>
 
 <script setup lang="ts">
-import './styles/sanitize.css'
 import './styles/theme/index.scss'
 
 import { useBaseStore } from './stores/base.module'
@@ -18,8 +19,11 @@ import BaseLayout from './layouts/BaseLayout.vue'
 import BlankLayout from './layouts/BlankLayout.vue'
 import LayoutBackground from './layouts/_views/LayoutBackground.vue'
 
-import zh_CN from 'element-plus/es/locale/lang/zh-cn'
-import en from 'element-plus/es/locale/lang/en'
+import { TooltipProvider } from '@/components/ui/tooltip'
+import { Toaster } from '@/components/ui/sonner'
+import FeedbackHost from '@/components/FeedbackHost.vue'
+import './styles/ui.css'
+import './styles/components.scss'
 import { useMediaQuery, watchImmediate } from '@vueuse/core'
 
 const route = useRoute()
@@ -36,8 +40,6 @@ watchEffect(() => {
 })
 
 // # switch lang
-const langs = { 'zh-CN': zh_CN, en }
-const locale = computed(() => langs[setting.local] || zh_CN)
 watchEffect(() => (i18n.locale.value = setting.local))
 
 // # switch color scheme
@@ -94,7 +96,7 @@ watchImmediate(
 }
 
 :global(html) {
-  font-family: var(--el-font-family);
+  font-family: var(--ze-font-family);
   width: 100vw;
   height: 100vh;
 }

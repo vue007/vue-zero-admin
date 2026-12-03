@@ -14,7 +14,7 @@ $size-large: ':root[data-size="large"] &';
 // demo: #{$size-large} { font-size: 36px; }
 
 // css agent vars bellow
-$_prefix: '--el';
+$_prefix: '--ze';
 
 $color-primary: var(#{$_prefix}-color-primary);
 $color-success: var(#{$_prefix}-color-success);

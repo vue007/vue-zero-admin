@@ -59,6 +59,7 @@
 </template>
 
 <script setup lang="ts">
+import { Message } from '@/lib/feedback'
 import { deptApi } from '@/api/_index'
 import type { DeptQuery, DeptVO } from '@/api/sys/dept.type'
 import type { ZeFormInstance } from '@/components/types/form'
@@ -155,7 +156,7 @@ const addAtNode = (row) => {
 const handleDel = (row) =>
   deptApi.delDept(row).then(() => {
     refresh()
-    ElMessage.success('删除成功')
+    Message.success('删除成功')
   })
 </script>
 

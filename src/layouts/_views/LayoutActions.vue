@@ -13,7 +13,7 @@
         <svg-icon :name="isFullscreen ? 'ze-off-screen' : 'ze-full-screen'" />
       </div>
 
-      <el-popover v-if="'wallpaper' === action && showWallpaperAction" trigger="click" :width="300">
+      <UiPopover v-if="'wallpaper' === action && showWallpaperAction" trigger="click" :width="300">
         <template #reference>
           <div class="action cursor-pointer"><svg-icon name="el-picture" /></div>
         </template>
@@ -36,20 +36,20 @@
             <span>{{ t('base.wallpaper.opacity') }}</span>
             <span>{{ wallpaperOpacityPercent }}%</span>
           </div>
-          <el-slider v-model="wallpaperOpacityPercent" :min="10" :max="100" :step="1" />
+          <UiSlider v-model="wallpaperOpacityPercent" :min="10" :max="100" :step="1" />
         </div>
-      </el-popover>
+      </UiPopover>
 
-      <el-popover v-if="'size' === action" trigger="hover">
+      <UiPopover v-if="'size' === action" trigger="hover">
         <template #reference>
           <div class="action"><svg-icon name="ze-font-size" /></div>
         </template>
         <SizeCheckTag value="large" text="base.size.large" />
         <SizeCheckTag value="default" text="base.size.normal" />
         <SizeCheckTag value="small" text="base.size.small" />
-      </el-popover>
+      </UiPopover>
 
-      <el-popover v-if="'scheme' === action" trigger="hover">
+      <UiPopover v-if="'scheme' === action" trigger="hover">
         <template #reference>
           <div class="action cursor-pointer" @click="toggleScheme">
             <svg-icon :name="schemeIcon" />
@@ -58,9 +58,9 @@
         <SchemeCheckTag value="light" icon="ze-sunny" text="base.scheme.light" />
         <SchemeCheckTag value="dark" icon="ze-moon" text="base.scheme.dark" />
         <SchemeCheckTag value="auto" icon="ze-laptop" text="base.scheme.auto" />
-      </el-popover>
+      </UiPopover>
 
-      <el-popover v-if="'theme' === action" trigger="hover" :width="288">
+      <UiPopover v-if="'theme' === action" trigger="hover" :width="288">
         <template #reference>
           <div class="action"><svg-icon name="ze-theme" /></div>
         </template>
@@ -71,7 +71,7 @@
             <ThemeCheckTag value="default" text="base.theme.default" />
           </div>
         </section>
-        <el-divider class="theme-divider" />
+        <UiDivider class="theme-divider" />
         <section class="theme-section">
           <div class="theme-section-title">{{ t('base.theme.primary') }}</div>
           <div class="theme-color-list">
@@ -89,7 +89,7 @@
             />
           </div>
         </section>
-        <el-divider class="theme-divider" />
+        <UiDivider class="theme-divider" />
         <section class="theme-section">
           <div class="theme-section-title">{{ t('base.theme.surface') }}</div>
           <div class="theme-color-list">
@@ -107,19 +107,19 @@
             />
           </div>
         </section>
-      </el-popover>
+      </UiPopover>
 
-      <el-popover v-if="'locale' === action" trigger="hover">
+      <UiPopover v-if="'locale' === action" trigger="hover">
         <template #reference>
           <div class="action"><svg-icon name="ze-language" /></div>
         </template>
         <LocaleCheckTag value="zh-CN" text="简中" />
         <LocaleCheckTag value="en" text="English" />
-      </el-popover>
+      </UiPopover>
 
-      <el-dropdown v-if="'dropdown' === action" trigger="click">
+      <UiDropdown v-if="'dropdown' === action" trigger="click">
         <div class="user-entry">
-          <el-avatar
+          <UiAvatar
             class="user-entry__avatar w-28! h28! lt-sm:w-24! lt-sm:h-24!"
             shape="circle"
             :src="currentUser?.avatar || ''"
@@ -134,23 +134,33 @@
         </div>
 
         <template #dropdown>
-          <el-dropdown-menu class="min-w-140">
-            <el-dropdown-item @click="() => $router.push('/system/user/profile')">
+          <UiDropdownMenu class="min-w-140">
+            <UiDropdownItem @click="() => $router.push('/system/user/profile')">
               <svg-icon class="mr-10" name="el-user" />
               个人中心
-            </el-dropdown-item>
-            <el-dropdown-item divided @click="() => handleLogout()">
+            </UiDropdownItem>
+            <UiDropdownItem divided @click="() => handleLogout()">
               <svg-icon class="mr-10" name="el-switch-button" />
               退出
-            </el-dropdown-item>
-          </el-dropdown-menu>
+            </UiDropdownItem>
+          </UiDropdownMenu>
         </template>
-      </el-dropdown>
+      </UiDropdown>
     </template>
   </Teleport>
 </template>
 
 <script setup lang="tsx">
+import {
+  UiPopover,
+  UiSlider,
+  UiDivider,
+  UiDropdown,
+  UiAvatar,
+  UiDropdownMenu,
+  UiDropdownItem,
+  UiCheckTag,
+} from '@/components/primitives'
 import { logout } from '@/api/base.api'
 import { BASE_WALLPAPERS, useBaseStore } from '@/stores/base.module'
 import { BASE_THEME_COLORS, BASE_THEME_SURFACES, getThemeSurfaceFallback } from '@/styles/theme/theme-colors'
@@ -188,25 +198,25 @@ const [, handleLogout] = useApi(logout, undefined, {
 const hasAction = (action: ActionType) => includes(props.actions, action) || includes(props.actions, 'ALL')
 
 const SchemeCheckTag = ({ text, value, icon }) => (
-  <el-check-tag class='check-item' checked={setting.scheme === value} onChange={() => setting.setScheme(value)}>
+  <UiCheckTag class='check-item' checked={setting.scheme === value} onChange={() => setting.setScheme(value)}>
     <svg-icon v-show={icon} class='mr-12' name={icon} />
     {t(text)}
-  </el-check-tag>
+  </UiCheckTag>
 )
 const ThemeCheckTag = ({ text, value }) => (
-  <el-check-tag class='theme-style-item' checked={setting.theme === value} onChange={() => setting.setTheme(value)}>
+  <UiCheckTag class='theme-style-item' checked={setting.theme === value} onChange={() => setting.setTheme(value)}>
     {t(text)}
-  </el-check-tag>
+  </UiCheckTag>
 )
 const LocaleCheckTag = ({ text, value }) => (
-  <el-check-tag class={`check-item`} checked={setting.local === value} onChange={() => setting.setLocale(value)}>
+  <UiCheckTag class={`check-item`} checked={setting.local === value} onChange={() => setting.setLocale(value)}>
     {text}
-  </el-check-tag>
+  </UiCheckTag>
 )
 const SizeCheckTag = ({ text, value }) => (
-  <el-check-tag
+  <UiCheckTag
     class='check-item items-start'
-    style={{ fontSize: `var(--el-font-size-${value})` }}
+    style={{ fontSize: `var(--ze-font-size-${value})` }}
     checked={setting.size === value}
     onChange={() => setting.setSize(value)}
     v-html={t(text)}
@@ -262,14 +272,16 @@ const wallpaperOpacityPercent = computed({
   padding: 4px 7px 4px 4px;
   border: 1px solid transparent;
   border-radius: 999px;
-  color: var(--el-text-color-primary);
+  color: var(--ze-text-color-primary);
   cursor: pointer;
   outline: none;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 
   &:hover {
-    border-color: var(--el-border-color-light);
-    background: var(--el-fill-color-light);
+    border-color: var(--ze-border-color-light);
+    background: var(--ze-fill-color-light);
   }
 
   #{$theme-argon} {
@@ -284,7 +296,7 @@ const wallpaperOpacityPercent = computed({
 .user-entry__avatar {
   flex: none;
   border: 2px solid color-mix(in srgb, currentColor 24%, transparent);
-  background: var(--el-fill-color);
+  background: var(--ze-fill-color);
 }
 .user-entry__name {
   max-width: 120px;
@@ -317,10 +329,10 @@ const wallpaperOpacityPercent = computed({
   @apply: flex-center;
 
   #{$size-large} {
-    font-size: var(--el-font-size-large);
+    font-size: var(--ze-font-size-large);
   }
   #{$size-small} {
-    font-size: var(--el-font-size-extra-small);
+    font-size: var(--ze-font-size-extra-small);
   }
 }
 .theme-divider {
@@ -328,8 +340,8 @@ const wallpaperOpacityPercent = computed({
 }
 .theme-section-title {
   margin-bottom: 8px;
-  color: var(--el-text-color-secondary);
-  font-size: var(--el-font-size-small);
+  color: var(--ze-text-color-secondary);
+  font-size: var(--ze-font-size-small);
 }
 .theme-style-list {
   display: grid;
@@ -354,7 +366,7 @@ const wallpaperOpacityPercent = computed({
   padding: 0;
   border: 2px solid transparent;
   border-radius: 50%;
-  box-shadow: 0 0 0 1px var(--el-border-color-light);
+  box-shadow: 0 0 0 1px var(--ze-border-color-light);
   cursor: pointer;
   transition:
     transform 0.2s ease,
@@ -365,14 +377,14 @@ const wallpaperOpacityPercent = computed({
   }
   &.is-selected {
     box-shadow:
-      0 0 0 2px var(--el-bg-color-overlay),
-      0 0 0 4px var(--el-text-color-primary);
+      0 0 0 2px var(--ze-bg-color-overlay),
+      0 0 0 4px var(--ze-text-color-primary);
     transform: scale(1.08);
   }
 }
 .wallpaper-panel-title {
   margin-bottom: 10px;
-  color: var(--el-text-color-primary);
+  color: var(--ze-text-color-primary);
   font-weight: 600;
 }
 .wallpaper-options {
@@ -387,8 +399,8 @@ const wallpaperOpacityPercent = computed({
   padding: 5px;
   border: 2px solid transparent;
   border-radius: 10px;
-  background: var(--el-fill-color-extra-light);
-  color: var(--el-text-color-regular);
+  background: var(--ze-fill-color-extra-light);
+  color: var(--ze-text-color-regular);
   cursor: pointer;
   transition:
     border-color 0.2s ease,
@@ -396,14 +408,14 @@ const wallpaperOpacityPercent = computed({
     transform 0.2s ease;
 
   &:hover {
-    border-color: var(--el-border-color);
-    color: var(--el-text-color-primary);
+    border-color: var(--ze-border-color);
+    color: var(--ze-text-color-primary);
     transform: translateY(-1px);
   }
 
   &.is-selected {
-    border-color: var(--el-color-primary);
-    color: var(--el-color-primary);
+    border-color: var(--ze-color-primary);
+    color: var(--ze-color-primary);
   }
 }
 .wallpaper-preview {
@@ -415,24 +427,24 @@ const wallpaperOpacityPercent = computed({
 
   &.is-wavy {
     background:
-      radial-gradient(90% 80% at 20% 85%, var(--el-color-primary-dark-2), transparent 64%),
-      radial-gradient(85% 75% at 80% 15%, var(--el-color-primary-light-3), transparent 65%),
-      linear-gradient(145deg, var(--el-color-primary-light-9), var(--el-color-primary));
+      radial-gradient(90% 80% at 20% 85%, var(--ze-color-primary-dark-2), transparent 64%),
+      radial-gradient(85% 75% at 80% 15%, var(--ze-color-primary-light-3), transparent 65%),
+      linear-gradient(145deg, var(--ze-color-primary-light-9), var(--ze-color-primary));
   }
 
   &.is-ballpit {
     background:
       radial-gradient(circle at 18% 30%, #ec4899 0 12%, transparent 13%),
-      radial-gradient(circle at 62% 62%, var(--el-color-primary) 0 18%, transparent 19%),
+      radial-gradient(circle at 62% 62%, var(--ze-color-primary) 0 18%, transparent 19%),
       radial-gradient(circle at 86% 25%, #06b6d4 0 14%, transparent 15%),
-      radial-gradient(circle at 25% 88%, #f59e0b 0 10%, transparent 11%), var(--el-fill-color-light);
+      radial-gradient(circle at 25% 88%, #f59e0b 0 10%, transparent 11%), var(--ze-fill-color-light);
   }
 }
 .wallpaper-opacity-header {
   display: flex;
   justify-content: space-between;
   margin-top: 16px;
-  color: var(--el-text-color-secondary);
-  font-size: var(--el-font-size-small);
+  color: var(--ze-text-color-secondary);
+  font-size: var(--ze-font-size-small);
 }
 </style>

@@ -56,9 +56,7 @@
         <VDictTag :options="sys_common_status" :value="row.status" />
       </template>
 
-      <template #col-costTime="{ row }">
-        {{ row.costTime ?? 0 }} ms
-      </template>
+      <template #col-costTime="{ row }">{{ row.costTime ?? 0 }} ms</template>
 
       <ze-table-column fixed="right" :label="t('actions')" width="130px" headerAlign="center">
         <template #default="{ row }">
@@ -79,37 +77,39 @@
   </VPage>
 
   <DetailModal width="920px" :show-action="false">
-    <el-descriptions v-if="detailData" :column="2" border>
-      <el-descriptions-item :label="t('title')">{{ detailData.title || '-' }}</el-descriptions-item>
-      <el-descriptions-item :label="t('businessType')">
+    <UiDescriptions v-if="detailData" :column="2" border>
+      <UiDescriptionsItem :label="t('title')">{{ detailData.title || '-' }}</UiDescriptionsItem>
+      <UiDescriptionsItem :label="t('businessType')">
         <VDictTag :options="sys_oper_type" :value="detailData.businessType" />
-      </el-descriptions-item>
-      <el-descriptions-item :label="t('operName')">{{ detailData.operName || '-' }}</el-descriptions-item>
-      <el-descriptions-item :label="t('deptName')">{{ detailData.deptName || '-' }}</el-descriptions-item>
-      <el-descriptions-item :label="t('requestMethod')">{{ detailData.requestMethod || '-' }}</el-descriptions-item>
-      <el-descriptions-item :label="t('operUrl')">{{ detailData.operUrl || '-' }}</el-descriptions-item>
-      <el-descriptions-item :label="t('operIp')">{{ detailData.operIp || '-' }}</el-descriptions-item>
-      <el-descriptions-item :label="t('operLocation')">{{ detailData.operLocation || '-' }}</el-descriptions-item>
-      <el-descriptions-item :label="t('method')" :span="2">{{ detailData.method || '-' }}</el-descriptions-item>
-      <el-descriptions-item :label="t('status')">
+      </UiDescriptionsItem>
+      <UiDescriptionsItem :label="t('operName')">{{ detailData.operName || '-' }}</UiDescriptionsItem>
+      <UiDescriptionsItem :label="t('deptName')">{{ detailData.deptName || '-' }}</UiDescriptionsItem>
+      <UiDescriptionsItem :label="t('requestMethod')">{{ detailData.requestMethod || '-' }}</UiDescriptionsItem>
+      <UiDescriptionsItem :label="t('operUrl')">{{ detailData.operUrl || '-' }}</UiDescriptionsItem>
+      <UiDescriptionsItem :label="t('operIp')">{{ detailData.operIp || '-' }}</UiDescriptionsItem>
+      <UiDescriptionsItem :label="t('operLocation')">{{ detailData.operLocation || '-' }}</UiDescriptionsItem>
+      <UiDescriptionsItem :label="t('method')" :span="2">{{ detailData.method || '-' }}</UiDescriptionsItem>
+      <UiDescriptionsItem :label="t('status')">
         <VDictTag :options="sys_common_status" :value="detailData.status" />
-      </el-descriptions-item>
-      <el-descriptions-item :label="t('costTime')">{{ detailData.costTime ?? 0 }} ms</el-descriptions-item>
-      <el-descriptions-item :label="t('operTime')" :span="2">{{ detailData.operTime || '-' }}</el-descriptions-item>
-      <el-descriptions-item :label="t('operParam')" :span="2">
+      </UiDescriptionsItem>
+      <UiDescriptionsItem :label="t('costTime')">{{ detailData.costTime ?? 0 }} ms</UiDescriptionsItem>
+      <UiDescriptionsItem :label="t('operTime')" :span="2">{{ detailData.operTime || '-' }}</UiDescriptionsItem>
+      <UiDescriptionsItem :label="t('operParam')" :span="2">
         <pre class="log-detail-value">{{ detailData.operParam || '-' }}</pre>
-      </el-descriptions-item>
-      <el-descriptions-item :label="t('jsonResult')" :span="2">
+      </UiDescriptionsItem>
+      <UiDescriptionsItem :label="t('jsonResult')" :span="2">
         <pre class="log-detail-value">{{ detailData.jsonResult || '-' }}</pre>
-      </el-descriptions-item>
-      <el-descriptions-item v-if="detailData.errorMsg" :label="t('errorMsg')" :span="2">
+      </UiDescriptionsItem>
+      <UiDescriptionsItem v-if="detailData.errorMsg" :label="t('errorMsg')" :span="2">
         <pre class="log-detail-value log-detail-value--error">{{ detailData.errorMsg }}</pre>
-      </el-descriptions-item>
-    </el-descriptions>
+      </UiDescriptionsItem>
+    </UiDescriptions>
   </DetailModal>
 </template>
 
 <script setup lang="ts">
+import { UiDescriptions, UiDescriptionsItem } from '@/components/primitives'
+import { Message } from '@/lib/feedback'
 import { operLogApi } from '@/api/_index'
 import type { OperLogQuery, OperLogVO } from '@/api/monitor/operlog.types'
 import type { ZeFormInstance } from '@/components/types/form'
@@ -200,9 +200,9 @@ const handleExport = async () => {
   exporting.value = true
   try {
     downloadBlob(await operLogApi.exportOperLog(queryParams.value), 'operation-log.xlsx')
-    ElMessage.success(t('exportSuccess'))
+    Message.success(t('exportSuccess'))
   } catch {
-    ElMessage.error(t('exportFailed'))
+    Message.error(t('exportFailed'))
   } finally {
     exporting.value = false
   }
@@ -219,7 +219,7 @@ const handleExport = async () => {
   word-break: break-word;
 
   &--error {
-    color: var(--el-color-danger);
+    color: var(--ze-color-danger);
   }
 }
 </style>

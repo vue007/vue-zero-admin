@@ -32,18 +32,18 @@ const props = defineProps<{
   width: 100%;
   min-width: 0;
   min-height: 0;
-  background: var(--el-bg-color);
+  background: var(--ze-bg-color);
   padding: 24px;
 
   #{$theme-default} {
-    border: 1px solid var(--el-border-color-extra-light);
+    border: 1px solid var(--ze-border-color-extra-light);
     border-radius: var(--ze-card-radius, 8px);
-    box-shadow: var(--el-box-shadow-light);
+    box-shadow: var(--ze-box-shadow-light);
   }
 
   #{$theme-argon} {
-    border-radius: var(--ze-card-radius, var(--el-border-radius-base));
-    box-shadow: var(--el-box-shadow);
+    border-radius: var(--ze-card-radius, var(--ze-border-radius-base));
+    box-shadow: var(--ze-box-shadow);
   }
 
   .page-header,

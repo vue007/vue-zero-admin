@@ -36,21 +36,18 @@
       :filterColVR="filterColRef"
     >
       <template #col-kind="{ row }">
-        <el-tag effect="plain">{{ kindLabel(row.kind) }}</el-tag>
+        <UiTag effect="plain">{{ kindLabel(row.kind) }}</UiTag>
       </template>
       <template #col-deviceType="{ row }">
         {{ deviceLabel(row.deviceType) }}
       </template>
       <template #col-status="{ row }">
-        <el-tag :type="statusTagType(row.status)">{{ statusLabel(row.status) }}</el-tag>
+        <UiTag :type="statusTagType(row.status)">{{ statusLabel(row.status) }}</UiTag>
       </template>
 
       <ze-table-column fixed="right" :label="t('actions')" width="220px" headerAlign="center">
         <template #default="{ row }">
-          <ze-actions
-            :options="{ text: true, type: 'primary' }"
-            :actions="rowActions(row)"
-          />
+          <ze-actions :options="{ text: true, type: 'primary' }" :actions="rowActions(row)" />
         </template>
       </ze-table-column>
     </ze-table>
@@ -60,25 +57,27 @@
     </template>
   </VPage>
 
-  <el-dialog v-model="detailVisible" append-to-body :title="detail?.title || t('detail')" width="min(860px, 92vw)">
-    <el-descriptions v-if="detail" :column="2" border>
-      <el-descriptions-item :label="t('owner')">{{ detail.ownerName || detail.ownerMemberId }}</el-descriptions-item>
-      <el-descriptions-item :label="t('status')">{{ statusLabel(detail.status) }}</el-descriptions-item>
-      <el-descriptions-item :label="t('kind')">{{ kindLabel(detail.kind) }}</el-descriptions-item>
-      <el-descriptions-item :label="t('deviceType')">{{ deviceLabel(detail.deviceType) }}</el-descriptions-item>
-      <el-descriptions-item :label="t('sourceProduct')">{{ detail.sourceProductCode || '-' }}</el-descriptions-item>
-      <el-descriptions-item :label="t('schemaVersion')">{{ detail.schemaVersion || '-' }}</el-descriptions-item>
-      <el-descriptions-item :label="t('summary')" :span="2">{{ detail.summary || '-' }}</el-descriptions-item>
-      <el-descriptions-item v-if="detail.rejectReason" :label="t('rejectReason')" :span="2">
+  <UiDialog v-model="detailVisible" append-to-body :title="detail?.title || t('detail')" width="min(860px, 92vw)">
+    <UiDescriptions v-if="detail" :column="2" border>
+      <UiDescriptionsItem :label="t('owner')">{{ detail.ownerName || detail.ownerMemberId }}</UiDescriptionsItem>
+      <UiDescriptionsItem :label="t('status')">{{ statusLabel(detail.status) }}</UiDescriptionsItem>
+      <UiDescriptionsItem :label="t('kind')">{{ kindLabel(detail.kind) }}</UiDescriptionsItem>
+      <UiDescriptionsItem :label="t('deviceType')">{{ deviceLabel(detail.deviceType) }}</UiDescriptionsItem>
+      <UiDescriptionsItem :label="t('sourceProduct')">{{ detail.sourceProductCode || '-' }}</UiDescriptionsItem>
+      <UiDescriptionsItem :label="t('schemaVersion')">{{ detail.schemaVersion || '-' }}</UiDescriptionsItem>
+      <UiDescriptionsItem :label="t('summary')" :span="2">{{ detail.summary || '-' }}</UiDescriptionsItem>
+      <UiDescriptionsItem v-if="detail.rejectReason" :label="t('rejectReason')" :span="2">
         {{ detail.rejectReason }}
-      </el-descriptions-item>
-    </el-descriptions>
+      </UiDescriptionsItem>
+    </UiDescriptions>
     <div class="community-json-title">{{ t('payload') }}</div>
     <pre class="community-json">{{ prettyPayload }}</pre>
-  </el-dialog>
+  </UiDialog>
 </template>
 
 <script setup lang="ts">
+import { UiTag, UiDialog, UiDescriptions, UiDescriptionsItem } from '@/components/primitives'
+import { Message, MessageBox } from '@/lib/feedback'
 import { communityApi } from '@/api/_index'
 import type {
   CommunityAssetKind,
@@ -157,26 +156,26 @@ const openDetail = async (row: CommunityAssetVO) => {
 }
 
 const approve = (row: CommunityAssetVO) =>
-  ElMessageBox.confirm(t('approveConfirm', { title: row.title }), { type: 'warning' }).then(async () => {
+  MessageBox.confirm(t('approveConfirm', { title: row.title }), { type: 'warning' }).then(async () => {
     await communityApi.reviewCommunity({ assetId: row.assetId, action: 'approve' })
-    ElMessage.success(t('approveSuccess'))
+    Message.success(t('approveSuccess'))
     await refresh()
   })
 
 const reject = (row: CommunityAssetVO) =>
-  ElMessageBox.prompt(t('rejectPrompt', { title: row.title }), t('reject'), {
+  MessageBox.prompt(t('rejectPrompt', { title: row.title }), t('reject'), {
     inputType: 'textarea',
     inputValidator: (value) => Boolean(value.trim()) || t('rejectReasonRequired'),
   }).then(async ({ value }) => {
     await communityApi.reviewCommunity({ assetId: row.assetId, action: 'reject', reason: value })
-    ElMessage.success(t('rejectSuccess'))
+    Message.success(t('rejectSuccess'))
     await refresh()
   })
 
 const hide = (row: CommunityAssetVO) =>
-  ElMessageBox.confirm(t('hideConfirm', { title: row.title }), { type: 'warning' }).then(async () => {
+  MessageBox.confirm(t('hideConfirm', { title: row.title }), { type: 'warning' }).then(async () => {
     await communityApi.hideCommunity(row.assetId)
-    ElMessage.success(t('operationSuccess'))
+    Message.success(t('operationSuccess'))
     await refresh()
   })
 
@@ -192,29 +191,53 @@ const rowActions = (row: CommunityAssetVO) => {
   return actions
 }
 
-const kindLabel = (kind: CommunityAssetKind) => ({ dpi: 'DPI', macro: t('macro'), lighting: t('lighting'), profile: 'Profile' })[kind]
-const deviceLabel = (device: CommunityDeviceType) => ({
-  mouse: t('mouse'), keyboard: t('keyboard'), gamepad: t('gamepad'), headset: t('headset'), speaker: t('speaker'), any: t('anyDevice'),
-})[device]
-const statusLabel = (status: CommunityAssetStatus) => ({
-  draft: t('draft'), pending: t('pending'), published: t('published'), rejected: t('rejected'), hidden: t('hidden'),
-})[status]
-const statusTagType = (status: CommunityAssetStatus) => ({
-  draft: 'info', pending: 'warning', published: 'success', rejected: 'danger', hidden: 'info',
-})[status] as 'info' | 'warning' | 'success' | 'danger'
+const kindLabel = (kind: CommunityAssetKind) =>
+  ({ dpi: 'DPI', macro: t('macro'), lighting: t('lighting'), profile: 'Profile' })[kind]
+const deviceLabel = (device: CommunityDeviceType) =>
+  ({
+    mouse: t('mouse'),
+    keyboard: t('keyboard'),
+    gamepad: t('gamepad'),
+    headset: t('headset'),
+    speaker: t('speaker'),
+    any: t('anyDevice'),
+  })[device]
+const statusLabel = (status: CommunityAssetStatus) =>
+  ({
+    draft: t('draft'),
+    pending: t('pending'),
+    published: t('published'),
+    rejected: t('rejected'),
+    hidden: t('hidden'),
+  })[status]
+const statusTagType = (status: CommunityAssetStatus) =>
+  ({
+    draft: 'info',
+    pending: 'warning',
+    published: 'success',
+    rejected: 'danger',
+    hidden: 'info',
+  })[status] as 'info' | 'warning' | 'success' | 'danger'
 </script>
 
 <style lang="scss" scoped>
-.community-json-title { margin: 18px 0 8px; font-weight: 600; }
+.community-json-title {
+  margin: 18px 0 8px;
+  font-weight: 600;
+}
 .community-json {
   max-height: 420px;
   margin: 0;
   padding: 16px;
   overflow: auto;
   border-radius: 8px;
-  color: var(--el-text-color-primary);
-  background: var(--el-fill-color-light);
-  font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--ze-text-color-primary);
+  background: var(--ze-fill-color-light);
+  font:
+    12px/1.6 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
   white-space: pre-wrap;
   word-break: break-all;
 }

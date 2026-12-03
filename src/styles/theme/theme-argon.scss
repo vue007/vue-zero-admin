@@ -22,7 +22,9 @@ $mode: ':root[data-theme="argon"]';
   #{$prefix}-font-family:
     'Open Sans', 'Microsoft YaHei', '微软雅黑', 'PingFang SC', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   #{$prefix}-box-shadow: 0 5px 14px 0 rgba(0, 0, 0, 0.05);
-  #{$prefix}-box-shadow-light: 0 5px 14px rgba(50, 50, 93, 0.1), 0 1px 3px rgba(0, 0, 0, 0.06);
+  #{$prefix}-box-shadow-light:
+    0 5px 14px rgba(50, 50, 93, 0.1),
+    0 1px 3px rgba(0, 0, 0, 0.06);
   #{$prefix}-box-shadow-lighter: 0 1px 3px rgba(50, 50, 93, 0.08);
   #{$prefix}-box-shadow-dark:
     0 15px 35px rgba(50, 50, 93, 0.1),
@@ -109,15 +111,15 @@ $mode: ':root[data-theme="argon"]';
     #{$prefix}-mask-color-extra-light: rgba(7, 12, 22, 0.35);
   }
 
-  .el-card,
-  .el-dialog {
+  .ui-card,
+  .ui-dialog {
     border-color: transparent;
     border-radius: var(--ze-card-radius);
     box-shadow: var(#{$prefix}-box-shadow);
   }
 
-  .el-table {
-    --el-table-border-color: var(#{$prefix}-border-color-light);
-    --el-table-header-bg-color: var(#{$prefix}-fill-color-extra-light);
+  .ui-table {
+    --ze-table-border-color: var(#{$prefix}-border-color-light);
+    --ze-table-header-bg-color: var(#{$prefix}-fill-color-extra-light);
   }
 }

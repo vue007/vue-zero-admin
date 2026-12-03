@@ -74,7 +74,7 @@ const { t } = useI18nLocal()
   margin-top: 12vh;
   padding: 100px 40px;
   border-radius: 12px;
-  background-color: var(--el-bg-color);
+  background-color: var(--ze-bg-color);
   box-shadow:
     0 8px 20px rgba(0, 0, 0, 0.08),
     0 12px 32px 4px rgba(0, 0, 0, 0.04);
@@ -91,9 +91,9 @@ const { t } = useI18nLocal()
     min-width: 0;
     min-height: 0;
     padding: 48px;
-    border: 1px solid color-mix(in srgb, var(--el-border-color) 65%, transparent);
+    border: 1px solid color-mix(in srgb, var(--ze-border-color) 65%, transparent);
     border-radius: 15px;
-    box-shadow: var(--el-box-shadow-light);
+    box-shadow: var(--ze-box-shadow-light);
 
     @screen lt-sm {
       padding: 32px 24px;

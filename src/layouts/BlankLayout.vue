@@ -35,11 +35,11 @@ $header-height: 64px;
 .layout-header {
   @apply: fixed top-0 left-0 w-100vw z-10;
   @apply: flex justify-between items-center;
-  // background-color: var(--el-bg-color);
+  // background-color: var(--ze-bg-color);
 
   font-size: 32px;
   height: $header-height;
-  box-shadow: var(--el-box-shadow);
+  box-shadow: var(--ze-box-shadow);
 
   padding: 0 24px 0 30px;
 

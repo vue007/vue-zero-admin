@@ -26,35 +26,35 @@
       <template #col-appId="{ row }">
         <div class="app-id-cell">
           <code>{{ row.appId }}</code>
-          <el-button link type="primary" :aria-label="t('copyAppId')" @click="copyCredential(row.appId, t('appId'))">
+          <UiButton link type="primary" :aria-label="t('copyAppId')" @click="copyCredential(row.appId, t('appId'))">
             {{ t('copy') }}
-          </el-button>
+          </UiButton>
         </div>
       </template>
 
       <template #col-scopes="{ row }">
         <div v-if="row.scopes?.length" class="scope-list">
-          <el-tag v-for="scope in row.scopes" :key="scope" size="small" type="info">{{ scopeLabel(scope) }}</el-tag>
+          <UiTag v-for="scope in row.scopes" :key="scope" size="small" type="info">{{ scopeLabel(scope) }}</UiTag>
         </div>
         <span v-else class="empty-value">—</span>
       </template>
 
       <template #col-terminals="{ row }">
         <div v-if="row.terminals?.length" class="terminal-tags">
-          <el-tag
+          <UiTag
             v-for="terminal in row.terminals"
             :key="`${terminal.channel}-${terminal.authClientId}`"
             size="small"
             :type="terminal.status === '0' && terminal.clientStatus === '0' ? 'success' : 'info'"
           >
             {{ terminal.channel }} · {{ terminal.clientKey || terminal.deviceType || t('unknownClient') }}
-          </el-tag>
+          </UiTag>
         </div>
         <span v-else class="empty-value">—</span>
       </template>
 
       <template #col-status="{ row }">
-        <el-switch
+        <UiSwitch
           v-if="hasPermission('status')"
           v-model="row.status"
           active-value="0"
@@ -108,14 +108,14 @@
             <div class="terminal-editor__title">{{ t('terminals') }}</div>
             <div class="terminal-editor__tip">{{ t('terminalsTip') }}</div>
           </div>
-          <el-button
+          <UiButton
             type="primary"
             plain
             :disabled="clientOptionsLoading || editForm.terminals.length >= MAX_TERMINALS"
             @click="addTerminal"
           >
             {{ t('addTerminal') }}
-          </el-button>
+          </UiButton>
         </div>
 
         <div v-if="editForm.terminals.length" class="terminal-editor__list">
@@ -124,42 +124,42 @@
             :key="terminalRowKey(terminal, index)"
             class="terminal-editor__row"
           >
-            <el-select
+            <UiSelect
               v-model="terminal.authClientId"
               class="terminal-editor__client"
               :placeholder="t('authClientPlaceholder')"
               :loading="clientOptionsLoading"
               @change="(value) => handleClientChange(terminal, value)"
             >
-              <el-option
+              <UiOption
                 v-for="option in clientOptions || []"
                 :key="option.authClientId"
                 :value="option.authClientId"
                 :label="clientOptionLabel(option)"
                 :disabled="option.clientStatus !== '0'"
               />
-            </el-select>
-            <el-input
+            </UiSelect>
+            <UiInput
               v-model="terminal.channel"
               class="terminal-editor__channel"
               :placeholder="t('channelPlaceholder')"
               maxlength="32"
             >
               <template #prepend>{{ t('channel') }}</template>
-            </el-input>
-            <el-switch
+            </UiInput>
+            <UiSwitch
               v-model="terminal.status"
               active-value="0"
               inactive-value="1"
               :active-text="t('enabled')"
               :inactive-text="t('disabled')"
             />
-            <el-button type="danger" link :disabled="editForm.terminals.length === 1" @click="removeTerminal(index)">
+            <UiButton type="danger" link :disabled="editForm.terminals.length === 1" @click="removeTerminal(index)">
               {{ t('removeTerminal') }}
-            </el-button>
+            </UiButton>
           </div>
         </div>
-        <el-empty v-else :description="t('terminalsRequired')" :image-size="64" />
+        <UiEmpty v-else :description="t('terminalsRequired')" :image-size="64" />
       </section>
     </div>
   </EditModal>
@@ -174,46 +174,60 @@
     @closed="clearCredential"
   >
     <div v-if="oneTimeCredential" class="credential-panel">
-      <el-alert :title="t('credentialWarning')" type="warning" show-icon :closable="false" />
+      <UiAlert :title="t('credentialWarning')" type="warning" show-icon :closable="false" />
 
       <div class="credential-toolbar">
-        <el-button type="primary" @click="copyAllCredentials">{{ t('copyAllCredentials') }}</el-button>
+        <UiButton type="primary" @click="copyAllCredentials">{{ t('copyAllCredentials') }}</UiButton>
       </div>
 
-      <el-descriptions class="credential-details" :column="1" border>
-        <el-descriptions-item :label="t('appId')">
+      <UiDescriptions class="credential-details" :column="1" border>
+        <UiDescriptionsItem :label="t('appId')">
           <div class="credential-value">
             <code>{{ oneTimeCredential.appId }}</code>
-            <el-button type="primary" link @click="copyCredential(oneTimeCredential.appId, t('appId'))">
+            <UiButton type="primary" link @click="copyCredential(oneTimeCredential.appId, t('appId'))">
               {{ t('copy') }}
-            </el-button>
+            </UiButton>
           </div>
-        </el-descriptions-item>
-        <el-descriptions-item :label="t('appSecret')">
+        </UiDescriptionsItem>
+        <UiDescriptionsItem :label="t('appSecret')">
           <div class="credential-value">
             <code data-testid="one-time-app-secret">{{ oneTimeCredential.appSecret }}</code>
-            <el-button type="primary" link @click="copyCredential(oneTimeCredential.appSecret, t('appSecret'))">
+            <UiButton type="primary" link @click="copyCredential(oneTimeCredential.appSecret, t('appSecret'))">
               {{ t('copy') }}
-            </el-button>
+            </UiButton>
           </div>
-        </el-descriptions-item>
-      </el-descriptions>
+        </UiDescriptionsItem>
+      </UiDescriptions>
 
       <p class="credential-tip">{{ t('credentialTip') }}</p>
     </div>
 
     <template #footer>
       <div class="credential-footer">
-        <el-checkbox v-model="credentialSaved">{{ t('credentialSaved') }}</el-checkbox>
-        <el-button type="primary" :disabled="!credentialSaved" @click="closeCredential">
+        <UiCheckbox v-model="credentialSaved">{{ t('credentialSaved') }}</UiCheckbox>
+        <UiButton type="primary" :disabled="!credentialSaved" @click="closeCredential">
           {{ t('savedAndClose') }}
-        </el-button>
+        </UiButton>
       </div>
     </template>
   </CredentialModal>
 </template>
 
 <script setup lang="ts">
+import {
+  UiButton,
+  UiTag,
+  UiSwitch,
+  UiSelect,
+  UiOption,
+  UiInput,
+  UiEmpty,
+  UiAlert,
+  UiDescriptions,
+  UiDescriptionsItem,
+  UiCheckbox,
+} from '@/components/primitives'
+import { Message, MessageBox } from '@/lib/feedback'
 import { applicationApi, tenantAppApi } from '@/api/_index'
 import type {
   ApplicationClientOption,
@@ -274,11 +288,9 @@ const hasPermission = (action: string) => {
 }
 const hasRowActions = computed(() => ['edit', 'resetSecret', 'remove'].some(hasPermission))
 
-const [scopeOptions] = useApi<undefined, ApplicationScopeOption[]>(
-  () => accessApi.value.scopeOptions(),
-  undefined,
-  { immediate: true },
-)
+const [scopeOptions] = useApi<undefined, ApplicationScopeOption[]>(() => accessApi.value.scopeOptions(), undefined, {
+  immediate: true,
+})
 const scopeLabel = (scope: string) => scopeOptions.value?.find((item) => item.value === scope)?.label || scope
 
 const [clientOptions, , clientOptionsLoading] = useApi<undefined, ApplicationClientOption[]>(
@@ -357,19 +369,27 @@ const [applicationDetail, fetchApplicationDetail, detailLoading] = useApi<{ id: 
   ({ id }) => accessApi.value.get(id),
 )
 const editingApplicationId = ref<ApplicationVO['id']>()
+watch(
+  applicationDetail,
+  (detail) => {
+    if (!detail || editingApplicationId.value === undefined || String(detail.id) !== String(editingApplicationId.value))
+      return
+    merge(editForm.value, detail)
+    editForm.value.terminals = (detail.terminals || []).map((terminal) => ({
+      authClientId: terminal.authClientId,
+      channel: terminal.channel,
+      status: terminal.status,
+    }))
+  },
+  { deep: true },
+)
 watch(applicationDetail, (detail) => {
-  if (!detail || editingApplicationId.value === undefined
-    || String(detail.id) !== String(editingApplicationId.value)) return
-  merge(editForm.value, detail)
-  editForm.value.terminals = (detail.terminals || []).map((terminal) => ({
-    authClientId: terminal.authClientId,
-    channel: terminal.channel,
-    status: terminal.status,
-  }))
-}, { deep: true })
-watch(applicationDetail, (detail) => {
-  if (props.platform && detail && editingApplicationId.value !== undefined
-    && String(detail.id) === String(editingApplicationId.value)) {
+  if (
+    props.platform &&
+    detail &&
+    editingApplicationId.value !== undefined &&
+    String(detail.id) === String(editingApplicationId.value)
+  ) {
     selectedTenant.value = toTenantOption(detail)
   }
 })
@@ -441,8 +461,9 @@ const terminalRowKey = (terminal: ApplicationTerminalVO | ApplicationTerminalFor
 
 const newTerminal = (): ApplicationTerminalForm => {
   const options = clientOptions.value || []
-  const preferred = options.find((option) => option.clientStatus === '0' && option.clientKey === 'app')
-    || options.find((option) => option.clientStatus === '0')
+  const preferred =
+    options.find((option) => option.clientStatus === '0' && option.clientKey === 'app') ||
+    options.find((option) => option.clientStatus === '0')
   return {
     authClientId: preferred?.authClientId ?? '',
     channel: preferred?.clientKey || '',
@@ -483,23 +504,23 @@ const normalizeTerminals = (): ApplicationTerminalForm[] | undefined => {
     status: terminal.status,
   }))
   if (!terminals.length) {
-    ElMessage.error(t('terminalsRequired'))
+    Message.error(t('terminalsRequired'))
     return undefined
   }
   if (terminals.length > MAX_TERMINALS) {
-    ElMessage.error(t('terminalsMax', { max: MAX_TERMINALS }))
+    Message.error(t('terminalsMax', { max: MAX_TERMINALS }))
     return undefined
   }
   if (terminals.some((terminal) => terminal.authClientId === '' || terminal.authClientId === undefined)) {
-    ElMessage.error(t('authClientRequired'))
+    Message.error(t('authClientRequired'))
     return undefined
   }
   if (terminals.some((terminal) => !/^[a-z][a-z0-9_-]{0,31}$/.test(terminal.channel))) {
-    ElMessage.error(t('channelInvalid'))
+    Message.error(t('channelInvalid'))
     return undefined
   }
   if (new Set(terminals.map((terminal) => terminal.channel)).size !== terminals.length) {
-    ElMessage.error(t('channelDuplicate'))
+    Message.error(t('channelDuplicate'))
     return undefined
   }
   return terminals
@@ -527,12 +548,12 @@ const submitEdit = async () => {
     if (isEdit.value) {
       await accessApi.value.update(form)
       editRef.value.close()
-      ElMessage.success(t('saveSuccess'))
+      Message.success(t('saveSuccess'))
     } else {
       const response = await accessApi.value.add(form)
       editRef.value.close()
       openCredential(response.apiData)
-      ElMessage.success(t('addSuccess'))
+      Message.success(t('addSuccess'))
     }
     await refresh()
   } catch {
@@ -547,10 +568,10 @@ const handleStatusChange = async (row: ApplicationVO) => {
   const action = row.status === '0' ? t('enable') : t('disable')
   const previousStatus = row.status === '0' ? '1' : '0'
   try {
-    await ElMessageBox.confirm(t('statusConfirm', { action, appName: row.appName }), { type: 'warning' })
+    await MessageBox.confirm(t('statusConfirm', { action, appName: row.appName }), { type: 'warning' })
     changingStatusId.value = row.id
     await accessApi.value.changeStatus({ id: row.id, status: row.status })
-    ElMessage.success(t('statusSuccess', { action }))
+    Message.success(t('statusSuccess', { action }))
   } catch {
     row.status = previousStatus
   } finally {
@@ -561,7 +582,7 @@ const handleStatusChange = async (row: ApplicationVO) => {
 const resettingId = ref<ApplicationVO['id']>()
 const handleResetSecret = async (row: ApplicationVO) => {
   try {
-    await ElMessageBox.confirm(t('resetSecretConfirm', { appName: row.appName }), {
+    await MessageBox.confirm(t('resetSecretConfirm', { appName: row.appName }), {
       type: 'warning',
       confirmButtonText: t('resetSecret'),
     })
@@ -581,7 +602,7 @@ const handleDelete = async (row: ApplicationVO) => {
   deletingId.value = row.id
   try {
     await accessApi.value.remove(row.id)
-    ElMessage.success(t('deleteSuccess'))
+    Message.success(t('deleteSuccess'))
     await refresh()
   } catch {
     // 请求层会展示错误信息。
@@ -630,9 +651,9 @@ const clearCredential = () => {
 const copyCredential = async (value: string, field: string) => {
   try {
     await copy(value)
-    ElMessage.success(t('copySuccess', { field }))
+    Message.success(t('copySuccess', { field }))
   } catch {
-    ElMessage.error(t('copyFailed'))
+    Message.error(t('copyFailed'))
   }
 }
 
@@ -656,7 +677,7 @@ const copyAllCredentials = () => {
 .app-id-cell code,
 .credential-value code {
   overflow-wrap: anywhere;
-  color: var(--el-text-color-primary);
+  color: var(--ze-text-color-primary);
 }
 
 .scope-list {
@@ -674,7 +695,7 @@ const copyAllCredentials = () => {
 .terminal-editor {
   margin-top: 4px;
   padding: 16px;
-  border: 1px solid var(--el-border-color-lighter);
+  border: 1px solid var(--ze-border-color-lighter);
   border-radius: 8px;
 }
 
@@ -691,13 +712,13 @@ const copyAllCredentials = () => {
 }
 
 .terminal-editor__title {
-  color: var(--el-text-color-primary);
+  color: var(--ze-text-color-primary);
   font-weight: 600;
 }
 
 .terminal-editor__tip {
   margin-top: 4px;
-  color: var(--el-text-color-secondary);
+  color: var(--ze-text-color-secondary);
   font-size: 12px;
 }
 
@@ -716,7 +737,7 @@ const copyAllCredentials = () => {
 }
 
 .empty-value {
-  color: var(--el-text-color-placeholder);
+  color: var(--ze-text-color-placeholder);
 }
 
 .credential-panel {
@@ -736,7 +757,7 @@ const copyAllCredentials = () => {
 
 .credential-tip {
   margin: 0;
-  color: var(--el-text-color-secondary);
+  color: var(--ze-text-color-secondary);
   line-height: 1.6;
 }
 

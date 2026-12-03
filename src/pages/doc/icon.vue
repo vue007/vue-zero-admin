@@ -8,6 +8,7 @@
 </template>
 
 <script setup lang="ts">
+import { Message } from '@/lib/feedback'
 import { useClipboard } from '@vueuse/core'
 
 const iconModules = import.meta.glob('/src/icons/**/*.svg', { eager: true })
@@ -17,7 +18,7 @@ const iconNameList = Object.keys(iconModules).map((key) => {
 })
 const { copy } = useClipboard()
 const copyIconName = (name) => {
-  ElMessage.success('icon name is copid')
+  Message.success('icon name is copid')
   copy(name)
 }
 
@@ -40,12 +41,12 @@ onMounted(() => {
     cursor: pointer;
     box-sizing: padding-box;
 
-    color: var(--el-text-color-primary);
+    color: var(--ze-text-color-primary);
 
     transition: transform 0.5s ease-in-out;
 
     &:hover {
-      color: var(--el-color-primary);
+      color: var(--ze-color-primary);
       .svg-icon {
         transform: scale(1.2);
       }

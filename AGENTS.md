@@ -18,7 +18,7 @@
 - Vue 3.5 + TypeScript 6 + Vite Plus 1.8/Vite 8 + Vue Router 5 + Pinia 4。
 - `pnpm-workspace.yaml` 的 catalog 统一固定 Vite Plus、Vite 核心别名和 Vitest 版本；升级时三者必须保持匹配，并同步更新锁文件。
 - `typescript` 别名到 `@typescript/typescript6` 以兼容 `vue-tsc` 和 Vue SFC 的 JavaScript 编译器 API；不能仅凭参考项目直接切换到 TypeScript 7。
-- UI 使用 Element Plus；样式使用 Sass 与 UnoCSS Wind4；工具优先复用 VueUse 和 es-toolkit。
+- UI 使用 shadcn-vue（`src/components/ui/`）与 Reka UI；业务属性适配在 `src/components/primitives/`。组件样式使用 Tailwind 4，业务样式保留 Sass 与 UnoCSS Wind4；工具优先复用 VueUse 和 es-toolkit。
 - `src/api/`：接口函数及请求/响应类型；`src/hooks/`：`useApi`、`useTable`、`useForm`、`usePagination` 等组合逻辑；`src/components/`：`Ze*` 通用表单、表格、弹窗组件。
 - `src/pages/**/_views/` 和 `src/pages/**/components/` 是页面内部组件，不会生成路由；跨页面复用组件放 `src/components/`。
 - `src/auto-imports.d.ts`、`src/components.d.ts` 与 `eslintrc-auto-import.json` 由 Vite 插件生成，优先修改 `vite/plugins/` 中的生成配置，不手工维护生成内容。
@@ -49,9 +49,9 @@
 - 优先沿用现有组合：`useForm` 构造表单数据/规则，`useTable` 处理分页列表，`useApi` 处理 loading、提示和回调，`useModal` 管理弹窗。
 - 列表页优先复用 `ZeTable`、`ZeTableColumn`、`ZePagination`、`ZeActions`；表单优先复用 `ZeForm`、`ZeFormItem`、`ZeInput`。新增抽象前先确认现有组件无法表达需求。
 - 使用 `<script setup lang="ts">`；仅在 TSX 能显著简化内部渲染片段或复杂组件时使用 `lang="tsx"`。
-- Vue、Router、Pinia、Element Plus API 大量由自动导入提供。判断是否需要显式 import 前先查看 `vite/plugins/auto-import.ts` 和已有同类文件。
+- Vue、Router、Pinia API 大量由自动导入提供，shadcn-vue 组件优先显式导入；通知与确认使用 `src/lib/feedback.ts`。判断是否需要显式 import 前先查看 `vite/plugins/auto-import.ts` 和已有同类文件。
 - 公共文案放 `src/i18n/`；页面局部文案可使用 SFC `<i18n>`。新增用户可见文本时至少考虑 `zh-CN` 和英文，不要继续扩散已有的硬编码文案。
-- 深浅配色通过 `data-scheme`、`data-size` 与 `src/styles/theme/` 工作；响应式断点来自 `vite/config/breakpoints.ts`。优先沿用这些变量和 UnoCSS 规则。
+- 深浅配色通过 `data-scheme`、`data-size`、`src/styles/theme/` 与 `src/styles/ui.css` 工作；响应式断点来自 `vite/config/breakpoints.ts`。优先沿用这些变量和 UnoCSS 规则。
 
 ## 数据语义速查
 
@@ -74,7 +74,7 @@ pnpm test:e2e
 - 包管理器以 `package.json` 声明的 pnpm 11 和 Node.js 26 为准；Vite Plus 最低支持 Node.js 22.18、24.11 或 26，不混用 npm/yarn 修改锁文件。
 - 检查、格式化、单元测试通过 `vp lint`、`vp fmt`、`vp test` 执行；`pnpm lint:check` 只检查，不修改文件。
 - `pnpm lint` 带 `--fix`，会直接改文件；只想检查差异时先运行 `pnpm type-check`，并在 lint 后复查 `git diff`。
-- E2E 使用 Playwright，要求前端 `127.0.0.1:3030`、后端 `8080`、PostgreSQL 和 Redis 均已就绪。当前登录用例会从 stdin 人工读取验证码，不适合作为无人值守 CI 用例，修改时优先为测试环境提供可重复的验证码策略。
+- E2E 使用 Playwright，要求前端 `127.0.0.1:3030`、后端 `8080`、PostgreSQL 和 Redis 均已就绪。核心 E2E 在 `tests/e2e/support/mock-api.ts` 中模拟认证与业务接口，可无人值守运行；真实后端联调仍需完整基础服务。
 - 修改接口类型或页面逻辑：至少运行 `pnpm type-check`；修改构建、路由、自动导入、样式：再运行相应模式的 `pnpm build:*`；修改关键用户流程：补充/运行 Playwright 用例。
 
 ## 安全与提交卫生

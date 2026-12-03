@@ -19,9 +19,9 @@
         </button>
       </aside>
       <div class="layout-page" :class="{ 'without-breadcrumb': !menu.breadcrumb.length }">
-        <el-breadcrumb v-if="menu.breadcrumb.length" class="page-breadcrumb" separator="/">
-          <el-breadcrumb-item v-for="item in menu.breadcrumb" :key="item">{{ item }}</el-breadcrumb-item>
-        </el-breadcrumb>
+        <UiBreadcrumb v-if="menu.breadcrumb.length" class="page-breadcrumb" separator="/">
+          <UiBreadcrumbItem v-for="item in menu.breadcrumb" :key="item">{{ item }}</UiBreadcrumbItem>
+        </UiBreadcrumb>
 
         <router-view v-slot="{ route, Component: Comp }">
           <keep-alive :max="10">
@@ -38,6 +38,7 @@
 </template>
 
 <script setup lang="ts">
+import { UiBreadcrumb, UiBreadcrumbItem } from '@/components/primitives'
 import AppLogo from '@/components/AppLogo.vue'
 import { useBaseStore } from '@/stores/base.module'
 import { useMediaQuery, watchDebounced } from '@vueuse/core'
@@ -73,11 +74,11 @@ $header-height: 64px;
 .layout-header {
   @apply: fixed top-0 left-0 w-100vw z-10;
   @apply: flex justify-between items-center;
-  background-color: var(--el-bg-color);
+  background-color: var(--ze-bg-color);
 
   font-size: 32px;
   height: $header-height;
-  box-shadow: var(--el-box-shadow);
+  box-shadow: var(--ze-box-shadow);
 
   padding: 0 24px 0 30px;
 
@@ -87,7 +88,7 @@ $header-height: 64px;
   #{$theme-argon} {
     background: transparent;
     box-shadow: none;
-    color: var(--el-text-color-primary);
+    color: var(--ze-text-color-primary);
 
     .app-title {
       filter: brightness(0) invert(1);
@@ -103,8 +104,8 @@ $header-height: 64px;
   }
 
   #{$theme-default} {
-    border-bottom: 1px solid var(--el-border-color-extra-light);
-    box-shadow: var(--el-box-shadow-lighter);
+    border-bottom: 1px solid var(--ze-border-color-extra-light);
+    box-shadow: var(--ze-box-shadow-lighter);
   }
 
   #{$size-large} {
@@ -114,14 +115,14 @@ $header-height: 64px;
     height: $header-height - 10px;
   }
   .app-title {
-    color: var(--el-text-color-primary);
+    color: var(--ze-text-color-primary);
     font-size: 24px;
     font-weight: 600;
     line-height: 1.3;
     white-space: nowrap;
 
     #{$scheme-dark} {
-      color: var(--el-text-color-primary);
+      color: var(--ze-text-color-primary);
     }
   }
 
@@ -163,16 +164,16 @@ $header-height: 64px;
   .page-breadcrumb {
     margin: 16px 0;
 
-    .el-breadcrumb__item:last-child :deep(.el-breadcrumb__inner) {
-      color: var(--el-text-color-primary);
+    .ui-breadcrumb__item:last-child :deep(.ui-breadcrumb__inner) {
+      color: var(--ze-text-color-primary);
     }
 
     #{$theme-argon} {
-      :deep(.el-breadcrumb__inner),
-      :deep(.el-breadcrumb__separator) {
+      :deep(.ui-breadcrumb__inner),
+      :deep(.ui-breadcrumb__separator) {
         color: rgba(255, 255, 255, 0.75);
       }
-      .el-breadcrumb__item:last-child :deep(.el-breadcrumb__inner) {
+      .ui-breadcrumb__item:last-child :deep(.ui-breadcrumb__inner) {
         color: #fff;
       }
     }
@@ -186,8 +187,8 @@ $header-height: 64px;
   width: var(--layout-aside-width);
   min-width: var(--layout-aside-width);
   height: 100%;
-  background-color: var(--el-bg-color);
-  border-right: 1px solid var(--el-border-color-light);
+  background-color: var(--ze-bg-color);
+  border-right: 1px solid var(--ze-border-color-light);
   position: relative;
   z-index: 2;
   transition:
@@ -210,7 +211,7 @@ $header-height: 64px;
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
-    scrollbar-color: var(--el-border-color) transparent;
+    scrollbar-color: var(--ze-border-color) transparent;
     scrollbar-width: thin;
 
     &::-webkit-scrollbar {
@@ -223,33 +224,33 @@ $header-height: 64px;
 
     &::-webkit-scrollbar-thumb {
       border-radius: 4px;
-      background: var(--el-border-color);
+      background: var(--ze-border-color);
     }
   }
 
   #{$scheme-dark} {
-    background-color: var(--el-bg-color-page);
+    background-color: var(--ze-bg-color-page);
   }
 
   #{$theme-default} {
     --layout-aside-width: 256px;
     --layout-aside-collapsed-width: 72px;
 
-    background-color: var(--el-bg-color);
-    border-right-color: var(--el-border-color-light);
-    box-shadow: var(--el-box-shadow-lighter);
+    background-color: var(--ze-bg-color);
+    border-right-color: var(--ze-border-color-light);
+    box-shadow: var(--ze-box-shadow-lighter);
   }
 
   #{$theme-argon} {
     --layout-aside-width: 260px;
     --layout-aside-collapsed-width: 68px;
 
-    background-color: var(--el-bg-color);
+    background-color: var(--ze-bg-color);
     height: calc(100% - 24px);
     margin: 12px 0 12px 16px;
     border: none;
     border-radius: var(--ze-sidenav-radius, 12px);
-    box-shadow: var(--el-box-shadow);
+    box-shadow: var(--ze-box-shadow);
   }
 
   .collapse-action {
@@ -263,17 +264,17 @@ $header-height: 64px;
     width: 32px;
     height: 32px;
     padding: 0;
-    border: 1px solid var(--el-border-color-light);
+    border: 1px solid var(--ze-border-color-light);
     border-radius: 50%;
-    background: var(--el-bg-color);
-    color: var(--el-text-color-secondary);
+    background: var(--ze-bg-color);
+    color: var(--ze-text-color-secondary);
     cursor: pointer;
     transform: translateX(calc(-50% - 4px));
     transition:
       box-shadow 0.2s ease,
       color 0.2s ease,
       background-color 0.2s ease;
-    box-shadow: var(--el-box-shadow-lighter);
+    box-shadow: var(--ze-box-shadow-lighter);
 
     :deep(.svg-icon) {
       width: 20px;
@@ -281,9 +282,9 @@ $header-height: 64px;
     }
 
     &:hover {
-      background: var(--el-fill-color-light);
-      color: var(--el-text-color-regular);
-      box-shadow: var(--el-box-shadow-light);
+      background: var(--ze-fill-color-light);
+      color: var(--ze-text-color-regular);
+      box-shadow: var(--ze-box-shadow-light);
     }
   }
 }

@@ -1,6 +1,6 @@
 import type { ZeFormItemProp } from '@/components/types/form'
 import { iteratorObject } from '@/utils/iterator-object'
-import type { FormItemRule } from 'element-plus'
+import type { FormItemRule } from '@/components/types/ui'
 import { computed, ref, type Ref, type ComputedRef, type UnwrapRef } from 'vue'
 import type { IteratorObjectReturn } from './_type'
 

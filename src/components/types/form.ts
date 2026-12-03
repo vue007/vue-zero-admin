@@ -1,7 +1,6 @@
-import type { FormInstance, FormItemProps, InputProps } from 'element-plus'
 import type { InjectionKey, Ref } from 'vue'
-import type ZeFormItem from '../ZeFormItem.vue'
-
+import type { FormItemRule } from './ui'
+export type { FormItemRule }
 export const INPUT_TYPES = ['text', 'textarea', 'password'] as const
 export const ENUM_TYPES = ['select', 'radio', 'checkbox', 'transfer'] as const
 export const PICKER_TYPES = [
@@ -30,22 +29,52 @@ export const FORM_ITEM_TYPES = [
   ...NUMBER_TYPES,
   ...SWITCH_TYPES,
   ...UPLOAD_TYPES,
-  ...TRANSFER_TYPES,
 ] as const
-
-export type FormItemType = (typeof FORM_ITEM_TYPES)[number]
-
-export type FormItemInstance = Partial<InstanceType<typeof ZeFormItem>>
-export type ZeFormItem = FormItemInstance & {}
-type ElFormItemProps = Omit<FormItemProps, 'type'>
-type _formItemProps = ZeFormItem['$props']
-export type ZeFormItemProp = Partial<Omit<_formItemProps, 'type'>> &
-  Partial<ElFormItemProps> & { type?: FormItemType; hidden?: boolean; [k: string]: unknown }
-
-export type ZeFormInstance = FormInstance & {
-  setFields: <T extends object>(data?: T) => void
+export type FormItemType = (typeof FORM_ITEM_TYPES)[number] | 'custom' | ''
+export interface FieldOption {
+  label: string
+  value: any
+  disabled?: boolean
+  children?: FieldOption[]
 }
-
+export interface ZeFormItemProp {
+  prop?: string
+  type?: FormItemType
+  label?: string
+  labelT?: string
+  hidden?: boolean
+  disabled?: boolean
+  readonly?: boolean
+  options?: any
+  plh?: string
+  plhT?: string
+  placeholder?: string
+  width?: string | number
+  itemClass?: any
+  itemStyle?: any
+  rules?: FormItemRule[]
+  required?: boolean
+  multiple?: boolean
+  config?: Record<string, any>
+  [key: string]: any
+}
+export interface ZeFormInstance {
+  validate(callback?: (valid: boolean, fields?: any) => void): Promise<boolean>
+  validateField(prop: string | string[]): Promise<void>
+  clearValidate(props?: string | string[]): void
+  setFields(data?: object): void
+  resetFields(): void
+  model: Record<string, any>
+}
+export type FormItemInstance = { focus(): void; blur(): void; validate(): Promise<void>; clearValidate(): void }
+export type ZeFormItem = FormItemInstance
 export const ZE_MODAL_FORM_KEY: InjectionKey<Ref<ZeFormInstance | undefined>> = Symbol('ZE_MODAL_FORM_KEY')
-
-export interface FormItemActionType {}
+export interface FormContext {
+  model: Record<string, any>
+  errors: Record<string, string>
+  readonly?: boolean
+  validateField(prop: string): Promise<void>
+  register(prop: string, rules: () => FormItemRule[]): () => void
+  clearValidate(prop?: string): void
+}
+export const ZE_FORM_KEY: InjectionKey<FormContext> = Symbol('ZE_FORM_KEY')

@@ -3,8 +3,8 @@
     <template #header>
       <ze-form inline>
         <ze-form-item class="ml-auto">
-          <el-button @click="refresh" :loading="loading">search</el-button>
-          <el-button ref="filterColRef">filter columns</el-button>
+          <UiButton @click="refresh" :loading="loading">search</UiButton>
+          <UiButton ref="filterColRef">filter columns</UiButton>
         </ze-form-item>
       </ze-form>
     </template>
@@ -23,12 +23,12 @@
       :loading="loading"
     >
       <template #col-hasPassion="scope">
-        <el-switch :modelValue="scope.row.hasPassion" @update:modelValue="scope.row.hasPassion = $event" />
+        <UiSwitch :modelValue="scope.row.hasPassion" @update:modelValue="scope.row.hasPassion = $event" />
       </template>
 
-      <el-table-column min-width="160">
-        <el-button link type="primary" size="small">{{ $t('base.delete') }}</el-button>
-      </el-table-column>
+      <ZeTableColumn min-width="160">
+        <UiButton link type="primary" size="small">{{ $t('base.delete') }}</UiButton>
+      </ZeTableColumn>
     </ze-table>
 
     <template #content-footer>
@@ -38,6 +38,7 @@
 </template>
 
 <script setup lang="ts">
+import { UiButton, UiSwitch } from '@/components/primitives'
 import { userApi } from '@/api/_index'
 
 const searchForm = reactive({ pageNo: 1, pageSize: 10 })

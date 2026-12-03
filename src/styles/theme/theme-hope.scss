@@ -28,21 +28,21 @@ $mode: ':root[data-theme="default"]';
     #{$prefix}-box-shadow-lighter: 0 4px 12px rgba(0, 0, 0, 0.12);
   }
 
-  .el-card,
-  .el-dialog,
-  .el-message-box,
-  .el-popover.el-popper {
+  .ui-card,
+  .ui-dialog,
+  .ui-message-box,
+  .ui-popover.ui-popper {
     border-radius: var(--ze-card-radius);
   }
 
-  .el-card:not(.is-never-shadow),
-  .el-dialog,
-  .el-message-box {
+  .ui-card:not(.is-never-shadow),
+  .ui-dialog,
+  .ui-message-box {
     box-shadow: var(#{$prefix}-box-shadow-light);
   }
 
-  .el-table {
-    --el-table-border-color: var(#{$prefix}-border-color-lighter);
-    --el-table-header-bg-color: var(#{$prefix}-fill-color-light);
+  .ui-table {
+    --ze-table-border-color: var(#{$prefix}-border-color-lighter);
+    --ze-table-header-bg-color: var(#{$prefix}-fill-color-light);
   }
 }

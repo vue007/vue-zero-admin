@@ -43,4 +43,3 @@ export function delPost(postIds: Array<string | number> | string | number): ApiP
     method: 'delete',
   })
 }
-

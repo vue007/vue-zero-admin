@@ -27,9 +27,7 @@ const paused = computed(
   () => !isAuthPage.value || pageVisibility.value !== 'visible' || preferredMotion.value === 'reduce',
 )
 const wallpaperOpacity = computed(() => Math.min(1, Math.max(0.1, Number(setting.wallpaperOpacity) || 0.88)))
-const primary = computed(
-  () => BASE_THEME_COLORS.find((item) => item.name === setting.themeColor)?.color ?? '#596cff',
-)
+const primary = computed(() => BASE_THEME_COLORS.find((item) => item.name === setting.themeColor)?.color ?? '#596cff')
 
 const hexToRgb = (hex: string) => {
   const value = Number.parseInt(hex.slice(1), 16)
@@ -39,7 +37,11 @@ const mixHex = (source: string, target: string, weight: number) => {
   const from = hexToRgb(source)
   const to = hexToRgb(target)
   return `#${from
-    .map((channel, index) => Math.round(channel * (1 - weight) + to[index]! * weight).toString(16).padStart(2, '0'))
+    .map((channel, index) =>
+      Math.round(channel * (1 - weight) + to[index]! * weight)
+        .toString(16)
+        .padStart(2, '0'),
+    )
     .join('')}`
 }
 
@@ -69,7 +71,9 @@ const wavyColors = computed(() => {
 
 const ballpitColors = computed(() => {
   const colors = [primary.value, '#8b5cf6', '#ec4899', '#06b6d4', '#10b981', '#f59e0b']
-  return isDark.value ? colors.map((color) => mixHex(color, '#020617', 0.18)) : colors.map((color) => mixHex(color, '#ffffff', 0.2))
+  return isDark.value
+    ? colors.map((color) => mixHex(color, '#020617', 0.18))
+    : colors.map((color) => mixHex(color, '#ffffff', 0.2))
 })
 
 const wallpaperComponents = {
@@ -128,7 +132,7 @@ const currentWallpaperProps = computed(() => {
 }
 
 .background-base {
-  background: var(--el-bg-color-page);
+  background: var(--ze-bg-color-page);
 }
 
 .background-wallpaper {

@@ -1,6 +1,6 @@
 @use 'sass:math' as math;
 @use 'sass:color';
-$namespace: el;
+$namespace: ze;
 $prefix: --#{$namespace};
 
 @mixin createColors($name, $color, $is-dark: false) {

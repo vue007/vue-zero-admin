@@ -68,7 +68,7 @@
 import { dictApi } from '@/api/_index'
 import type { ZeFormInstance } from '@/components/types/form'
 import VDictTag from '@/pages/_views/VDictTag.vue'
-import type { TagInstance } from 'element-plus'
+import type { TagInstance } from '@/components/types/ui'
 
 const TAG_TYPES = [
   { label: 'primary', value: 'primary' },

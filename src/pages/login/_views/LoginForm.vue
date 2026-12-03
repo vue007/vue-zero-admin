@@ -23,20 +23,20 @@
           />
         </template>
         <template #fallback>
-          <el-button class="ml-4" type="text" @click="() => fetchCaptcha()">{{ t('refresh_captcha') }}</el-button>
+          <UiButton class="ml-4" type="text" @click="() => fetchCaptcha()">{{ t('refresh_captcha') }}</UiButton>
         </template>
       </suspense>
     </template>
     <template #item-rememberMe>
       <label v-if="isArgon" class="remember-switch">
-        <el-switch v-model="loginForm.rememberMe" />
+        <UiSwitch v-model="loginForm.rememberMe" />
         <span>{{ t('remember_me') }}</span>
       </label>
-      <el-checkbox v-else v-model="loginForm.rememberMe" :label="t('remember_me')" />
+      <UiCheckbox v-else v-model="loginForm.rememberMe" :label="t('remember_me')" />
     </template>
   </ze-form>
 
-  <el-button
+  <UiButton
     class="login-submit"
     :class="{ 'is-argon': isArgon }"
     prop="submit"
@@ -45,24 +45,26 @@
     @click="submitLogin"
   >
     {{ t('login_btn') }}
-  </el-button>
+  </UiButton>
 
   <div v-if="socialProviders?.length" class="social-login">
-    <el-divider>{{ t('social_login') }}</el-divider>
+    <UiDivider>{{ t('social_login') }}</UiDivider>
     <div class="social-login__providers">
-      <el-button
+      <UiButton
         v-for="source in socialProviders"
         :key="source"
         :loading="startingSource === source"
         @click="submitSocialLogin(source)"
       >
         {{ getSocialProviderLabel(source) }}
-      </el-button>
+      </UiButton>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { UiButton, UiSwitch, UiCheckbox, UiDivider } from '@/components/primitives'
+import { Message } from '@/lib/feedback'
 import { baseApi } from '@/api/_index'
 import { useBaseStore } from '@/stores/base.module'
 import { setToken } from '@/utils/auth'
@@ -143,7 +145,7 @@ const submitLogin = useThrottleFn(() => {
 const startingSource = ref('')
 const submitSocialLogin = useThrottleFn(async (source: string) => {
   if (!loginForm.value.tenantId) {
-    ElMessage.warning(t('tenant_required'))
+    Message.warning(t('tenant_required'))
     return
   }
   startingSource.value = source
@@ -168,7 +170,7 @@ const submitSocialLogin = useThrottleFn(async (source: string) => {
 
   h1 {
     margin: 0;
-    color: var(--el-text-color-primary);
+    color: var(--ze-text-color-primary);
     font-size: 24px;
     font-weight: 700;
     line-height: 1.4;
@@ -185,15 +187,15 @@ const submitSocialLogin = useThrottleFn(async (source: string) => {
 
     p {
       margin: 24px 0 0;
-      color: var(--el-text-color-secondary);
-      font-size: var(--el-font-size-base);
+      color: var(--ze-text-color-secondary);
+      font-size: var(--ze-font-size-base);
       line-height: 1.42;
     }
   }
 }
 
 .login-form {
-  :deep(.el-form-item) {
+  :deep(.ui-form-item) {
     margin-right: 0;
     margin-bottom: 24px;
   }
@@ -205,28 +207,28 @@ const submitSocialLogin = useThrottleFn(async (source: string) => {
       --argon-field-padding-inline: 16px;
     }
 
-    :deep(.el-form-item__content) {
+    :deep(.ui-form-item__content) {
       min-width: 0;
     }
 
-    :deep(.el-input),
-    :deep(.el-select) {
+    :deep(.ui-input),
+    :deep(.ui-select) {
       width: 100%;
       max-width: 100%;
     }
 
-    :deep(.el-input__wrapper),
-    :deep(.el-select__wrapper) {
+    :deep(.ui-input__wrapper),
+    :deep(.ui-select__wrapper) {
       padding-right: var(--argon-field-padding-inline);
       padding-left: var(--argon-field-padding-inline);
     }
 
-    :deep(.el-input-group__append) {
+    :deep(.ui-input-group__append) {
       padding-right: 12px;
       padding-left: 12px;
     }
 
-    :deep(.el-form-item__error) {
+    :deep(.ui-form-item__error) {
       padding-top: 3px;
     }
   }
@@ -235,14 +237,14 @@ const submitSocialLogin = useThrottleFn(async (source: string) => {
 .captcha-image {
   display: block;
   width: auto;
-  height: min(30px, calc(var(--el-component-size) - 8px));
+  height: min(30px, calc(var(--ze-component-size) - 8px));
 }
 
 .remember-switch {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--el-text-color-primary);
+  color: var(--ze-text-color-primary);
   font-size: 14px;
   cursor: pointer;
 }
@@ -268,7 +270,7 @@ const submitSocialLogin = useThrottleFn(async (source: string) => {
   justify-content: center;
   gap: 8px;
 
-  :deep(.el-button + .el-button) {
+  :deep(.ui-button + .ui-button) {
     margin-left: 0;
   }
 }

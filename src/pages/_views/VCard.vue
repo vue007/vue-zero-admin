@@ -1,13 +1,14 @@
 <template>
   <div class="view-page-form-card" :class="{ 'is-fluid': props.fluid }" v-bind="$attrs">
     <div class="card-section card-title">{{ props.title }}</div>
-    <el-card class="card-section card-body" shadow="never">
+    <UiCard class="card-section card-body" shadow="never">
       <slot></slot>
-    </el-card>
+    </UiCard>
   </div>
 </template>
 
 <script setup lang="ts">
+import { UiCard } from '@/components/primitives'
 defineOptions({ inheritAttrs: false })
 
 const props = defineProps({
@@ -41,7 +42,7 @@ const props = defineProps({
   }
 
   .card-title {
-    border-left: 3px solid var(--el-color-primary);
+    border-left: 3px solid var(--ze-color-primary);
     height: 16px;
     line-height: 16px;
     padding-left: 8px;

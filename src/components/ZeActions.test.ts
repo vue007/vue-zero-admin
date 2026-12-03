@@ -4,9 +4,10 @@ import { mount } from '@vue/test-utils'
 import { defineComponent, h } from 'vue'
 import { describe, expect, it, vi } from 'vitest'
 import ZeActions from './ZeActions.vue'
+import i18n from '@/i18n'
 
 const ButtonStub = defineComponent({
-  name: 'ElButton',
+  name: 'UiButton',
   inheritAttrs: false,
   emits: ['click'],
   setup(_props, { attrs, emit, slots }) {
@@ -31,14 +32,14 @@ const PassThroughStub = defineComponent({
 })
 
 const DropdownStub = defineComponent({
-  name: 'ElDropdown',
+  name: 'UiDropdown',
   setup(_props, { slots }) {
     return () => h('div', [slots.default?.(), h('div', { 'data-dropdown-menu': '' }, slots.dropdown?.())])
   },
 })
 
 const PopconfirmStub = defineComponent({
-  name: 'ElPopconfirm',
+  name: 'UiPopconfirm',
   inheritAttrs: false,
   setup(_props, { attrs, slots }) {
     return () =>
@@ -54,12 +55,12 @@ const PopconfirmStub = defineComponent({
 })
 
 const globalStubs = {
-  'el-button': ButtonStub,
-  'el-tooltip': PassThroughStub,
-  'el-dropdown': DropdownStub,
-  'el-dropdown-menu': PassThroughStub,
-  'el-dropdown-item': PassThroughStub,
-  'el-popconfirm': PopconfirmStub,
+  'ui-button': ButtonStub,
+  'ui-tooltip': PassThroughStub,
+  'ui-dropdown': DropdownStub,
+  'ui-dropdown-menu': PassThroughStub,
+  'ui-dropdown-item': PassThroughStub,
+  'ui-popconfirm': PopconfirmStub,
   SvgIcon: true,
 }
 
@@ -70,7 +71,7 @@ describe('ZeActions', () => {
       props: {
         actions: [{ content: '编辑', onClick: edit }, { content: '删除' }],
       },
-      global: { stubs: globalStubs },
+      global: { plugins: [i18n], stubs: globalStubs },
     })
 
     const buttons = wrapper.findAll('[data-action-button]')
@@ -88,7 +89,7 @@ describe('ZeActions', () => {
         ellipsisStart: 2,
         actions: [{ content: 'A' }, { content: 'B' }, { content: 'C' }, { content: 'D' }],
       },
-      global: { stubs: globalStubs },
+      global: { plugins: [i18n], stubs: globalStubs },
     })
 
     const overflow = wrapper.get('[data-dropdown-menu]')
@@ -102,7 +103,7 @@ describe('ZeActions', () => {
     const remove = vi.fn()
     const wrapper = mount(ZeActions, {
       props: { actions: [{ content: '删除', confirm: true, onClick: remove }] },
-      global: { stubs: globalStubs },
+      global: { plugins: [i18n], stubs: globalStubs },
     })
 
     expect(remove).not.toHaveBeenCalled()

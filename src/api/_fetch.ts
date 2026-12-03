@@ -1,3 +1,4 @@
+import { Message } from '@/lib/feedback'
 import { useThrottleFn } from '@vueuse/core'
 import type { AxiosError, InternalAxiosRequestConfig, _AxiosResponse } from 'axios'
 import axios, { HttpStatusCode } from 'axios'
@@ -141,10 +142,10 @@ fetch.interceptors.response.use(
           throw new Error('need-login')
         }
         if (601 === code) {
-          ElMessage.warning(msg)
+          Message.warning(msg)
           throw new Error('warning')
         }
-        ElMessage.error(msg)
+        Message.error(msg)
         return PromiseErr.reject({
           data: res.data,
           message: msg,
@@ -170,10 +171,10 @@ fetch.interceptors.response.use(
 )
 
 const redirectToLogin = useThrottleFn(() => {
-  ElMessage.closeAll()
+  Message.closeAll()
   window.localStorage.clear()
   // useSystemStore().menu.history = []
-  ElMessage.warning('请先登录')
+  Message.warning('请先登录')
   setTimeout(() => {
     window.location.href = '/login'
   }, 3000)

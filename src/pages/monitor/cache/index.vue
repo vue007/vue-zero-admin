@@ -8,26 +8,26 @@
     </template>
 
     <div v-loading="loading" class="cache-page">
-      <el-card shadow="never">
+      <UiCard shadow="never">
         <template #header>{{ t('overview') }}</template>
-        <el-descriptions :column="4" border>
-          <el-descriptions-item :label="t('redisVersion')">{{ info.redis_version || '-' }}</el-descriptions-item>
-          <el-descriptions-item :label="t('mode')">{{ modeLabel }}</el-descriptions-item>
-          <el-descriptions-item :label="t('port')">{{ info.tcp_port || '-' }}</el-descriptions-item>
-          <el-descriptions-item :label="t('clients')">{{ info.connected_clients || '-' }}</el-descriptions-item>
-          <el-descriptions-item :label="t('uptime')">{{ info.uptime_in_days || '-' }}</el-descriptions-item>
-          <el-descriptions-item :label="t('memory')">{{ info.used_memory_human || '-' }}</el-descriptions-item>
-          <el-descriptions-item :label="t('maxMemory')">{{ info.maxmemory_human || '-' }}</el-descriptions-item>
-          <el-descriptions-item :label="t('keys')">{{ cacheInfo?.dbSize ?? 0 }}</el-descriptions-item>
-          <el-descriptions-item :label="t('aof')">{{ info.aof_enabled === '1' ? t('yes') : t('no') }}</el-descriptions-item>
-          <el-descriptions-item :label="t('rdb')">{{ info.rdb_last_bgsave_status || '-' }}</el-descriptions-item>
-          <el-descriptions-item :label="t('input')">{{ info.instantaneous_input_kbps || '0' }} KB/s</el-descriptions-item>
-          <el-descriptions-item :label="t('output')">{{ info.instantaneous_output_kbps || '0' }} KB/s</el-descriptions-item>
-        </el-descriptions>
-      </el-card>
+        <UiDescriptions :column="4" border>
+          <UiDescriptionsItem :label="t('redisVersion')">{{ info.redis_version || '-' }}</UiDescriptionsItem>
+          <UiDescriptionsItem :label="t('mode')">{{ modeLabel }}</UiDescriptionsItem>
+          <UiDescriptionsItem :label="t('port')">{{ info.tcp_port || '-' }}</UiDescriptionsItem>
+          <UiDescriptionsItem :label="t('clients')">{{ info.connected_clients || '-' }}</UiDescriptionsItem>
+          <UiDescriptionsItem :label="t('uptime')">{{ info.uptime_in_days || '-' }}</UiDescriptionsItem>
+          <UiDescriptionsItem :label="t('memory')">{{ info.used_memory_human || '-' }}</UiDescriptionsItem>
+          <UiDescriptionsItem :label="t('maxMemory')">{{ info.maxmemory_human || '-' }}</UiDescriptionsItem>
+          <UiDescriptionsItem :label="t('keys')">{{ cacheInfo?.dbSize ?? 0 }}</UiDescriptionsItem>
+          <UiDescriptionsItem :label="t('aof')">{{ info.aof_enabled === '1' ? t('yes') : t('no') }}</UiDescriptionsItem>
+          <UiDescriptionsItem :label="t('rdb')">{{ info.rdb_last_bgsave_status || '-' }}</UiDescriptionsItem>
+          <UiDescriptionsItem :label="t('input')">{{ info.instantaneous_input_kbps || '0' }} KB/s</UiDescriptionsItem>
+          <UiDescriptionsItem :label="t('output')">{{ info.instantaneous_output_kbps || '0' }} KB/s</UiDescriptionsItem>
+        </UiDescriptions>
+      </UiCard>
 
       <div class="cache-grid">
-        <el-card shadow="never">
+        <UiCard shadow="never">
           <template #header>{{ t('groups') }}</template>
           <ze-table
             :data="cacheGroups || []"
@@ -50,9 +50,9 @@
               </template>
             </ze-table-column>
           </ze-table>
-        </el-card>
+        </UiCard>
 
-        <el-card shadow="never">
+        <UiCard shadow="never">
           <template #header>{{ t('commands') }}</template>
           <ze-table
             :data="cacheInfo?.commandStats || []"
@@ -63,11 +63,11 @@
               { prop: 'value', label: t('calls'), minWidth: 110 },
             ]"
           />
-        </el-card>
+        </UiCard>
       </div>
     </div>
 
-    <el-dialog
+    <UiDialog
       v-model="keysVisible"
       :title="`${currentGroup?.remark || ''} - ${t('cacheKeys')}`"
       width="720px"
@@ -91,11 +91,12 @@
           </template>
         </ze-table-column>
       </ze-table>
-    </el-dialog>
+    </UiDialog>
   </VPage>
 </template>
 
 <script setup lang="ts">
+import { UiCard, UiDescriptions, UiDescriptionsItem, UiDialog } from '@/components/primitives'
 import { cacheApi } from '@/api/_index'
 import type { CacheGroupVO, CacheInfoVO } from '@/api/monitor/cache.types'
 

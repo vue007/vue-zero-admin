@@ -1,72 +1,23 @@
 // @vitest-environment jsdom
-
 import { mount } from '@vue/test-utils'
-import { defineComponent, h } from 'vue'
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import i18n from '@/i18n'
 import ZeFormItem from './ZeFormItem.vue'
-
-const formItemApi = { validate: vi.fn().mockResolvedValue(true) }
-const inputApi = { focus: vi.fn() }
-
-const ElFormItemStub = defineComponent({
-  name: 'ElFormItem',
-  inheritAttrs: false,
-  props: { prop: String, label: String },
-  setup(props, { expose, slots }) {
-    expose(formItemApi)
-    return () => h('label', { 'data-prop': props.prop, 'data-label': props.label }, slots.default?.())
-  },
-})
-
-const ElInputStub = defineComponent({
-  name: 'ElInput',
-  setup(_props, { attrs, expose, slots }) {
-    expose(inputApi)
-    return () => h('input', { ...attrs, 'data-placeholder': attrs.placeholder }, slots.default?.())
-  },
-})
-
 describe('ZeFormItem', () => {
-  it('maps input type, label, prop and placeholder to the underlying components', () => {
+  it('associates labels with inputs and forwards translated placeholders', () => {
     const wrapper = mount(ZeFormItem, {
-      props: { type: 'text', prop: 'userName' },
-      attrs: { label: '用户名' },
-      global: {
-        plugins: [i18n],
-        stubs: {
-          ElFormItem: ElFormItemStub,
-          'el-input': ElInputStub,
-          'svg-icon': true,
-        },
-      },
+      props: { type: 'text', prop: 'userName', label: 'Username', plh: 'Enter username' },
+      global: { plugins: [i18n] },
     })
-
-    const input = wrapper.get('input')
-    expect(input.attributes('prop')).toBe('userName')
-    expect(input.attributes('label')).toBe('用户名')
-    expect(input.attributes('data-placeholder')).toBe('Please Enter')
+    expect(wrapper.get('label').attributes('for')).toBe(wrapper.get('input').attributes('id'))
+    expect(wrapper.get('input').attributes('placeholder')).toBe('Enter username')
   })
-
-  it('exposes both input and form-item APIs instead of replacing the original abilities', async () => {
-    formItemApi.validate.mockClear()
-    inputApi.focus.mockClear()
-    const wrapper = mount(ZeFormItem, {
-      props: { type: 'text', prop: 'userName' },
-      global: {
-        plugins: [i18n],
-        stubs: {
-          ElFormItem: ElFormItemStub,
-          'el-input': ElInputStub,
-          'svg-icon': true,
-        },
-      },
-    })
-
-    ;(wrapper.vm as any).focus()
-    await (wrapper.vm as any).validate()
-
-    expect(inputApi.focus).toHaveBeenCalledOnce()
-    expect(formItemApi.validate).toHaveBeenCalledOnce()
+  it('forwards native input focus and model updates', async () => {
+    const wrapper = mount(ZeFormItem, { props: { type: 'text' }, attachTo: document.body, global: { plugins: [i18n] } })
+    wrapper.vm.focus()
+    expect(document.activeElement).toBe(wrapper.get('input').element)
+    await wrapper.get('input').setValue('Ada')
+    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual(['Ada'])
+    wrapper.unmount()
   })
 })

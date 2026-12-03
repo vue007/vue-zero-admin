@@ -17,7 +17,11 @@ export function uploadOss(file: File): ApiPromise<OssUploadVO> {
 }
 
 export function downloadOss(ossId: string | number): Promise<Blob> {
-  return fetch({ url: '/system/oss/download/' + ossId, method: 'get', responseType: 'blob' }) as unknown as Promise<Blob>
+  return fetch({
+    url: '/system/oss/download/' + ossId,
+    method: 'get',
+    responseType: 'blob',
+  }) as unknown as Promise<Blob>
 }
 
 export function delOss(ossIds: Array<string | number> | string | number): ApiPromise<void> {
@@ -40,7 +44,9 @@ export function updateOssConfig(data: OssConfigForm): ApiPromise<void> {
   return fetch({ url: '/system/oss/config', method: 'put', data })
 }
 
-export function changeOssConfigStatus(data: Pick<OssConfigVO, 'ossConfigId' | 'status' | 'configKey'>): ApiPromise<void> {
+export function changeOssConfigStatus(
+  data: Pick<OssConfigVO, 'ossConfigId' | 'status' | 'configKey'>,
+): ApiPromise<void> {
   return fetch({ url: '/system/oss/config/changeStatus', method: 'put', data })
 }
 

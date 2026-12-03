@@ -41,12 +41,7 @@
     >
       <template #col-accessPolicy="{ row }">{{ accessPolicyLabel(row.accessPolicy) }}</template>
       <template #col-status="{ row }">
-        <el-switch
-          v-model="row.status"
-          active-value="0"
-          inactive-value="1"
-          @click="() => handleStatusChange(row)"
-        />
+        <UiSwitch v-model="row.status" active-value="0" inactive-value="1" @click="() => handleStatusChange(row)" />
       </template>
       <ze-table-column fixed="right" label="操作" width="150px" headerAlign="center">
         <template #default="{ row }">
@@ -70,6 +65,8 @@
 </template>
 
 <script setup lang="ts">
+import { UiSwitch } from '@/components/primitives'
+import { Message, MessageBox } from '@/lib/feedback'
 import { ossApi } from '@/api/_index'
 import type { OssConfigQuery, OssConfigVO } from '@/api/sys/oss.types'
 import type { ZeFormInstance } from '@/components/types/form'
@@ -132,8 +129,7 @@ const validateAccessKey = (_rule: unknown, value: string, callback: (error?: Err
   if (!isEdit.value && !value) callback(new Error('Access Key / SecretId 不能为空'))
   else if (value && editForm.value.configKey === 'qcloud' && !value.trim().startsWith('AKID')) {
     callback(new Error('请填写腾讯云 API 密钥 SecretId（通常以 AKID 开头），不要填写 APPID'))
-  }
-  else callback()
+  } else callback()
 }
 
 const [editForm, editFormItems, editFormRules] = useForm({
@@ -221,14 +217,14 @@ const handleStatusChange = (row: OssConfigVO) => {
   const cancel = () => (row.status = row.status === '0' ? '1' : '0')
   if (row.status !== '0') {
     cancel()
-    ElMessage.info('默认配置不能直接取消，请将其他配置设为默认')
+    Message.info('默认配置不能直接取消，请将其他配置设为默认')
     return
   }
-  ElMessageBox.confirm(`确定要将配置 ${row.configKey} 设为默认吗？`, { type: 'warning' })
+  MessageBox.confirm(`确定要将配置 ${row.configKey} 设为默认吗？`, { type: 'warning' })
     .then(() =>
       ossApi
         .changeOssConfigStatus({ ossConfigId: row.ossConfigId, status: row.status, configKey: row.configKey })
-        .then(() => (ElMessage.success('修改成功'), refresh()))
+        .then(() => (Message.success('修改成功'), refresh()))
         .catch(cancel),
     )
     .catch(cancel)

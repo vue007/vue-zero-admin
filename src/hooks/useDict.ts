@@ -17,14 +17,12 @@ export const useDict = (...args: string[]): { [key: string]: DictDataOption[] } 
         res.value[dictType] = dicts
       } else {
         await getDicts(dictType).then((resp) => {
-          res.value[dictType] = resp.apiData.map(
-            (p): DictDataOption => ({
-              label: p.dictLabel,
-              value: p.dictValue,
-              elTagType: p.listClass,
-              elTagClass: p.cssClass,
-            }),
-          )
+          res.value[dictType] = resp.apiData.map((p): DictDataOption => ({
+            label: p.dictLabel,
+            value: p.dictValue,
+            elTagType: p.listClass,
+            elTagClass: p.cssClass,
+          }))
           useDictStore().setDict(dictType, res.value[dictType])
         })
       }
