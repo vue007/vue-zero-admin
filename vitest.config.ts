@@ -3,7 +3,7 @@ import { fileURLToPath, URL } from 'node:url'
 import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
 import AutoImport from 'unplugin-auto-import/vite'
-import { defineConfig } from 'vitest/config'
+import { defineConfig } from 'vite-plus'
 import { inferZeFormItemProp } from './vite/plugins/infer-form-item-prop.ts'
 import { vitePluginVueI18nBlocks } from './vite/plugins/vue-i18n-blocks.ts'
 

@@ -13,13 +13,6 @@ export function reviewCommunity({ assetId, ...data }: CommunityReviewForm): ApiP
   return fetch({ url: `/app/community/${assetId}/review`, method: 'put', data })
 }
 
-export function featureCommunity(
-  assetId: CommunityAssetVO['assetId'],
-  featured: boolean,
-): ApiPromise<void> {
-  return fetch({ url: `/app/community/${assetId}/feature`, method: 'put', data: { featured } })
-}
-
 export function hideCommunity(assetId: CommunityAssetVO['assetId']): ApiPromise<void> {
   return fetch({ url: `/app/community/${assetId}/hide`, method: 'put' })
 }

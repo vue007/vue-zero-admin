@@ -1,4 +1,4 @@
-/// <reference types="vite/client" />
+/// <reference types="vite-plus/client" />
 
 declare global {
   const ElMessage: (typeof import('element-plus'))['ElMessage']

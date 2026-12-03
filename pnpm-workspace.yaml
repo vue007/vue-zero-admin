@@ -1,2 +1,38 @@
 allowBuilds:
   '@parcel/watcher': true
+catalog:
+  vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
+  vite-plus: 1.8.0
+  vitest: 5.1.1
+minimumReleaseAgeExclude:
+  - '@oxlint/binding-android-arm-eabi@1.96.0'
+  - '@oxlint/binding-android-arm64@1.96.0'
+  - '@oxlint/binding-darwin-arm64@1.96.0'
+  - '@oxlint/binding-darwin-x64@1.96.0'
+  - '@oxlint/binding-freebsd-x64@1.96.0'
+  - '@oxlint/binding-linux-arm-gnueabihf@1.96.0'
+  - '@oxlint/binding-linux-arm-musleabihf@1.96.0'
+  - '@oxlint/binding-linux-arm64-gnu@1.96.0'
+  - '@oxlint/binding-linux-arm64-musl@1.96.0'
+  - '@oxlint/binding-linux-ppc64-gnu@1.96.0'
+  - '@oxlint/binding-linux-riscv64-gnu@1.96.0'
+  - '@oxlint/binding-linux-riscv64-musl@1.96.0'
+  - '@oxlint/binding-linux-s390x-gnu@1.96.0'
+  - '@oxlint/binding-linux-x64-gnu@1.96.0'
+  - '@oxlint/binding-linux-x64-musl@1.96.0'
+  - '@oxlint/binding-openharmony-arm64@1.96.0'
+  - '@oxlint/binding-win32-arm64-msvc@1.96.0'
+  - '@oxlint/binding-win32-ia32-msvc@1.96.0'
+  - '@oxlint/binding-win32-x64-msvc@1.96.0'
+  - oxlint@1.96.0
+overrides:
+  vite@*: 'catalog:'
+  vitest@*: 'catalog:'
+peerDependencyRules:
+  allowedVersions:
+    vite: '*'
+packageExtensions:
+  # 自动导入插件共用 Nuxt Kit，为 unctx 提供兼容的可选 peer。
+  '@nuxt/kit@4.5.2':
+    dependencies:
+      unplugin: ^3.3.0

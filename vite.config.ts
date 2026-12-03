@@ -1,14 +1,16 @@
 import fs from 'node:fs'
 import { fileURLToPath, URL } from 'node:url'
 
-import { defineConfig, loadEnv, UserConfig } from 'vite-plus'
+import type { OxlintConfig } from 'vite-plus/lint'
+import type { Oxfmtrc } from 'vite-plus/fmt'
+import { defineConfig, loadEnv, type UserConfig } from 'vite-plus'
 import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
-import vueDevTools from 'vite-plugin-vue-devtools'
 import mkcert from 'vite-plugin-mkcert'
 import oxlintPlugin from 'vite-plugin-oxlint'
-// @ts-ignore
-// import eslintPlugin from 'vite-plugin-eslint'
+import oxlintConfig from './.oxlintrc.json' with { type: 'json' }
+import oxlintTypescript from './.oxlint-typescript.json' with { type: 'json' }
+import prettierConfig from './.prettierrc.json' with { type: 'json' }
 
 import ElementPlus from 'unplugin-element-plus/vite'
 
@@ -28,10 +30,18 @@ export default defineConfig(({ command, mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
 
   const config: UserConfig = {
+    lint: {
+      ...oxlintConfig,
+      // JavaScript 配置要求 extends 使用配置对象；JSON 配置保留路径供本地 Oxlint 使用。
+      extends: [oxlintTypescript as OxlintConfig],
+    } as OxlintConfig,
     fmt: {
-      printWidth: 120,
-      singleQuote: true,
-      semi: false,
+      ...(prettierConfig as Oxfmtrc),
+      sortPackageJson: false,
+      sortImports: false,
+    },
+    staged: {
+      '**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,vue,astro,svelte}': 'vp lint',
     },
     plugins: [
       vue({
@@ -51,8 +61,11 @@ export default defineConfig(({ command, mode }) => {
       }),
       vueJsx({}),
       vitePluginVueI18nBlocks(),
-      (oxlintPlugin as any)({ allow: ['no-unsafe-declaration-merging', 'no-unused-vars'] }),
-      // eslintPlugin(),
+      oxlintPlugin({
+        configFile: '.oxlintrc.json',
+        // 使用项目安装的 Oxlint，避免启动和热更新时再通过包管理器执行。
+        oxlintPath: fileURLToPath(new URL('./node_modules/.bin/oxlint', import.meta.url)),
+      }),
 
       // just remove special plugin when unneed
       vitePluginUnocss(),
@@ -124,7 +137,7 @@ export default defineConfig(({ command, mode }) => {
     const server = {
       port: 3030,
       host: '0.0.0.0',
-      https: true,
+      https: {},
       proxy: {} as any,
     }
     const createProxy = (
@@ -151,7 +164,6 @@ export default defineConfig(({ command, mode }) => {
     config.server = server
     config.plugins = config.plugins?.concat([(mkcert as any)()])
 
-    // config.plugins = config.plugins?.concat([vueDevTools({})])
     config.optimizeDeps = ViteConfigOptimizeDeps
     return config
   } else {

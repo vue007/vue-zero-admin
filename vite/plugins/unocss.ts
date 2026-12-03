@@ -10,7 +10,6 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { breakpoints, breakpointsScssAdditionalData } from '../config/breakpoints.ts'
-import { presetLegacyCompat } from '@unocss/preset-legacy-compat'
 
 function syncBreakpointsScss() {
   const file = join(dirname(fileURLToPath(import.meta.url)), '../config/_breakpoints.scss')

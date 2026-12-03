@@ -29,7 +29,6 @@
         { prop: 'deviceType', label: t('deviceType'), width: 110 },
         { prop: 'sourceProductCode', label: t('sourceProduct'), minWidth: 150 },
         { prop: 'status', label: t('status'), width: 110 },
-        { prop: 'featured', label: t('featured'), width: 90 },
         { prop: 'favoriteCount', label: t('favorites'), width: 90 },
         { prop: 'downloadCount', label: t('downloads'), width: 90 },
         { prop: 'createTime', label: t('createTime'), minWidth: 180 },
@@ -45,12 +44,8 @@
       <template #col-status="{ row }">
         <el-tag :type="statusTagType(row.status)">{{ statusLabel(row.status) }}</el-tag>
       </template>
-      <template #col-featured="{ row }">
-        <el-tag v-if="row.featured === '1'" type="warning">{{ t('yes') }}</el-tag>
-        <span v-else>{{ t('no') }}</span>
-      </template>
 
-      <ze-table-column fixed="right" :label="t('actions')" width="250px" headerAlign="center">
+      <ze-table-column fixed="right" :label="t('actions')" width="220px" headerAlign="center">
         <template #default="{ row }">
           <ze-actions
             :options="{ text: true, type: 'primary' }"
@@ -65,7 +60,7 @@
     </template>
   </VPage>
 
-  <el-dialog v-model="detailVisible" :title="detail?.title || t('detail')" width="min(860px, 92vw)">
+  <el-dialog v-model="detailVisible" append-to-body :title="detail?.title || t('detail')" width="min(860px, 92vw)">
     <el-descriptions v-if="detail" :column="2" border>
       <el-descriptions-item :label="t('owner')">{{ detail.ownerName || detail.ownerMemberId }}</el-descriptions-item>
       <el-descriptions-item :label="t('status')">{{ statusLabel(detail.status) }}</el-descriptions-item>
@@ -178,12 +173,6 @@ const reject = (row: CommunityAssetVO) =>
     await refresh()
   })
 
-const toggleFeature = async (row: CommunityAssetVO) => {
-  await communityApi.featureCommunity(row.assetId, row.featured !== '1')
-  ElMessage.success(t('operationSuccess'))
-  await refresh()
-}
-
 const hide = (row: CommunityAssetVO) =>
   ElMessageBox.confirm(t('hideConfirm', { title: row.title }), { type: 'warning' }).then(async () => {
     await communityApi.hideCommunity(row.assetId)
@@ -198,7 +187,6 @@ const rowActions = (row: CommunityAssetVO) => {
     actions.push({ content: t('reject'), onClick: () => reject(row) })
   }
   if (row.status === 'published') {
-    actions.push({ content: row.featured === '1' ? t('unfeature') : t('feature'), onClick: () => toggleFeature(row) })
     actions.push({ content: t('hide'), confirm: true, onClick: () => hide(row) })
   }
   return actions
@@ -244,7 +232,6 @@ en:
   deviceType: 'Device'
   sourceProduct: 'Source product'
   status: 'Status'
-  featured: 'Featured'
   favorites: 'Favorites'
   downloads: 'Downloads'
   createTime: 'Created at'
@@ -263,13 +250,9 @@ en:
   published: 'Published'
   rejected: 'Rejected'
   hidden: 'Hidden'
-  yes: 'Yes'
-  no: 'No'
   detail: 'Details'
   approve: 'Approve'
   reject: 'Reject'
-  feature: 'Feature'
-  unfeature: 'Unfeature'
   hide: 'Hide'
   schemaVersion: 'Schema version'
   summary: 'Summary'
@@ -293,7 +276,6 @@ zh-CN:
   deviceType: '设备类型'
   sourceProduct: '来源产品'
   status: '状态'
-  featured: '精选'
   favorites: '收藏数'
   downloads: '下载数'
   createTime: '创建时间'
@@ -312,13 +294,9 @@ zh-CN:
   published: '已发布'
   rejected: '已驳回'
   hidden: '已下架'
-  yes: '是'
-  no: '否'
   detail: '详情'
   approve: '通过'
   reject: '驳回'
-  feature: '设为精选'
-  unfeature: '取消精选'
   hide: '下架'
   schemaVersion: '协议版本'
   summary: '摘要'

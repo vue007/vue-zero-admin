@@ -116,7 +116,7 @@ const getPathValue = <T>(source: unknown, path: KeyPath, fallback: T): unknown |
   const segments = Array.isArray(path) ? path : path.split('.').filter(Boolean)
   let value: any = source
   for (const segment of segments) {
-    if (value == null || typeof value !== 'object' || !(segment in value)) return fallback
+    if (value === null || value === undefined || typeof value !== 'object' || !(segment in value)) return fallback
     value = value[segment]
   }
   return value ?? fallback

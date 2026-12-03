@@ -1,5 +1,6 @@
 {
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "$schema": "https://oxc.rs/schema/oxlint.json",
+  "extends": [".oxlint-typescript.json"],
   "plugins": ["import", "unicorn"],
   "env": {
     "browser": true
@@ -11,6 +12,7 @@
   "rules": {
     "eqeqeq": "warn",
     "import/no-cycle": "error",
-    "no-unsafe-declaration-merging": "off"
+    "no-unsafe-declaration-merging": "off",
+    "no-unused-vars": "off"
   }
 }

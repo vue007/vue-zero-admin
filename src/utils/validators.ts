@@ -32,7 +32,7 @@ export const validatePassword = (rule: any, value: any, cb: any) => {
     cb(new Error('用户密码长度必须介于 5 和 20 之间'))
   }
   if (!/^[^<>"'|\\]+$/.test(value)) {
-    cb(new Error('不能包含非法字符：< > " \' \\\ |'))
+    cb(new Error('不能包含非法字符：< > " \' \\ |'))
   }
   cb()
 }

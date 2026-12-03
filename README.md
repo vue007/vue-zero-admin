@@ -1,12 +1,14 @@
 # vue-zero-admin
 
-This template should help get you started developing with Vue 3 in Vite.
+This template helps you build an admin application with Vue 3 and Vite Plus.
 
-TypeScript \ Vue3.x \ VueRouter4.x \ Pinia \ Axios \ Eslint + Prettier
+TypeScript 6 \ Vue 3.5 \ Vue Router 5 \ Pinia 4 \ Axios \ Vite Plus 1.8 (Oxlint + Oxfmt + Vitest)
 
 Element Plus \ Sass \ Unocss \ Vue-i18n \ VueUse \ es-toolkit
 
 ## Project Setup
+
+使用 `package.json` 声明的 pnpm 11 和 Node.js 26。Vite Plus 要求 Node.js 22.18+、24.11+ 或 26+。
 
 ```sh
 pnpm install
@@ -15,10 +17,21 @@ pnpm i --registry https://registry.npmmirror.com/  // 网络卡时，建议指�
 pnpm run dev
 
 pnpm run build          # default as production
-pnpm run build:dev      # dist/development/
+pnpm run build:dev      # dist/dev/
 pnpm run build:test     # dist/test/
 pnpm run build:prod     # dist/prod/
+
+pnpm type-check        # Vue / TypeScript 类型检查
+pnpm lint:check        # 只检查，不修改文件
+pnpm lint              # 检查并自动修复
+pnpm format:check      # 检查 src/ 格式
+pnpm format            # 格式化 src/
+pnpm test:unit          # Vite Plus 内置 Vitest
 ```
+
+工具链版本由 `pnpm-workspace.yaml` 的 catalog 统一管理：`vite-plus`、`vite`（别名指向 `@voidzero-dev/vite-plus-core`）和 `vitest` 必须配套升级，不能单独更新其中一项。`vite@*` / `vitest@*` overrides 让插件和测试共用同一套依赖，避免重复安装不同的 Vite 或 Vitest。
+
+`typescript` 暂时别名到 `@typescript/typescript6`，为 `vue-tsc` 和 Vue SFC 的导入类型解析提供 JavaScript 编译器 API。直接换成 TypeScript 7 会导致当前 Vue 工具链报错，后续升级需同时验证类型检查和组件编译。
 
 ## 项目目录结构
 
@@ -41,15 +54,17 @@ pnpm run build:prod     # dist/prod/
 │   ├── main.ts           // entry 入口js
 │   └── App.vue           // app入口vue
 ├── env.d.ts              // 系统级typescript类型文件
-├── eslint.config.mjs     // eslint 9.X+ 配置文件
-├── eslintrc-auto-import.json
+├── .oxlintrc.json        // Oxlint 共享规则
+├── .oxlint-typescript.json // TypeScript lint 规则
+├── eslintrc-auto-import.json // 自动导入插件生成的兼容配置
 ├── .env.development      // 环境配置文件-开发环境
 ├── .env.production       // 环境配置文件-开发环境
 ├── .env.test             // 环境配置文件-
-├── .prettierrc.cjs       // 格式化配置文件
+├── .prettierrc.json     // Vite Plus fmt 与编辑器共享的格式配置
 ├── index.html            //
 ├── package.json          // package 工程文件
 ├── pnpm-lock.yaml        // pnpm 包构建文件
+├── pnpm-workspace.yaml   // 工具链 catalog、overrides 与构建脚本许可
 ├── tsconfig.app.json     // tslint app 运行时配置
 ├── tsconfig.json         //
 ├── tsconfig.node.json    // tslint node 环境配置
@@ -188,10 +203,12 @@ zh-TW:
 }
 ```
 
-## 代码格式化 Eslint & Prettier
+## 代码检查与格式化 Vite Plus
 
-- Eslint 使用9.x 配置 /eslint.comfig.mjs
-- eslintrc-auto-import.json // 根据 自动导入 自动生成的lint配置
+- `vite.config.ts` 的 `lint`、`fmt`、`staged` 统一配置检查、格式化和暂存文件操作。
+- `lint` 复用 `.oxlintrc.json` 和 `.oxlint-typescript.json`，开发服务直接执行本地 Oxlint，避免在启动和热更新时调用包管理器。
+- `fmt` 直接导入 `.prettierrc.json`，与编辑器保持同一套格式规则。
+- `vitest.config.ts` 保留独立的轻量测试配置，通过 `vp test` 运行；不会加载开发服务代理和证书插件。
 
 ## api层 [axios](https://axios-http.com/docs/intro) & useApi hooks
 

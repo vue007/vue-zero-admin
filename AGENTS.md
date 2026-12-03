@@ -15,7 +15,9 @@
 
 ## 技术栈与目录
 
-- Vue 3.5 + TypeScript 6 + Vite Plus/Vite 8 + Vue Router 5 + Pinia 4。
+- Vue 3.5 + TypeScript 6 + Vite Plus 1.8/Vite 8 + Vue Router 5 + Pinia 4。
+- `pnpm-workspace.yaml` 的 catalog 统一固定 Vite Plus、Vite 核心别名和 Vitest 版本；升级时三者必须保持匹配，并同步更新锁文件。
+- `typescript` 别名到 `@typescript/typescript6` 以兼容 `vue-tsc` 和 Vue SFC 的 JavaScript 编译器 API；不能仅凭参考项目直接切换到 TypeScript 7。
 - UI 使用 Element Plus；样式使用 Sass 与 UnoCSS Wind4；工具优先复用 VueUse 和 es-toolkit。
 - `src/api/`：接口函数及请求/响应类型；`src/hooks/`：`useApi`、`useTable`、`useForm`、`usePagination` 等组合逻辑；`src/components/`：`Ze*` 通用表单、表格、弹窗组件。
 - `src/pages/**/_views/` 和 `src/pages/**/components/` 是页面内部组件，不会生成路由；跨页面复用组件放 `src/components/`。
@@ -69,7 +71,8 @@ pnpm build:prod
 pnpm test:e2e
 ```
 
-- 包管理器以 `package.json` 声明的 pnpm 11 为准，并使用 Node.js 22.13 或更高版本；不混用 npm/yarn 修改锁文件。
+- 包管理器以 `package.json` 声明的 pnpm 11 和 Node.js 26 为准；Vite Plus 最低支持 Node.js 22.18、24.11 或 26，不混用 npm/yarn 修改锁文件。
+- 检查、格式化、单元测试通过 `vp lint`、`vp fmt`、`vp test` 执行；`pnpm lint:check` 只检查，不修改文件。
 - `pnpm lint` 带 `--fix`，会直接改文件；只想检查差异时先运行 `pnpm type-check`，并在 lint 后复查 `git diff`。
 - E2E 使用 Playwright，要求前端 `127.0.0.1:3030`、后端 `8080`、PostgreSQL 和 Redis 均已就绪。当前登录用例会从 stdin 人工读取验证码，不适合作为无人值守 CI 用例，修改时优先为测试环境提供可重复的验证码策略。
 - 修改接口类型或页面逻辑：至少运行 `pnpm type-check`；修改构建、路由、自动导入、样式：再运行相应模式的 `pnpm build:*`；修改关键用户流程：补充/运行 Playwright 用例。
